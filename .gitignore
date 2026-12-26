@@ -1,0 +1,12 @@
+# نظام التشغيل / محررات
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+.vscode/
+.idea/
+
+# لا تُرفع مفاتيح أو بيانات اعتماد
+*.pem
+*.key
+.env

@@ -1,0 +1,232 @@
+/* ==========================================================================
+   نظام السمات الثلاث — عيادة د. تغريد سعد أبو حطب
+   المعرّفات المعتمدة: blue | rose_sand_olive | emerald_ivory_gold
+   (تُحفظ في localStorage تحت المفتاح clinic_theme)
+   تُدعم الأسماء السابقة light / red و blackgold / gold كمرادفات للتوافق
+   ========================================================================== */
+
+/* انتقال سلس لألوان العناصر الرئيسية عند تبديل السمة (دون إعادة تحميل) */
+html, body,
+.app-header, .bottom-nav, .app-footer, .more-menu, .more-link,
+.card, .stat, .quick-card, .topic-card, .category-card, .service-card,
+.btn, .contact-btn, .chip, .status-badge, .faq-item, .disclaimer,
+input, select, textarea, .theme-switcher, .menu-toggle, .icon-btn {
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+
+/* متغيرات مشتركة لجميع السمات (هويات الخدمات الخارجية + الطبقات الشفافة) */
+:root {
+  --brand-wa: linear-gradient(135deg, #25D366, #128C47);
+  --brand-fb: linear-gradient(135deg, #3B8AF2, #1864D2);
+  --on-brand: #FFFFFF;
+  --overlay-dark: rgba(0, 0, 0, .55);
+  --overlay-strong: rgba(0, 0, 0, .6);
+  --overlay-tint: rgba(255, 255, 255, .12);
+  --overlay-tint-strong: rgba(255, 255, 255, .25);
+  --lightbox-bg: rgba(8, 10, 16, .95);
+  --reading-scale: 1;
+}
+
+/* ---------- السمة 1: أزرق طبي رقمي (افتراضية — بدون تغيير) ---------- */
+:root,
+html[data-theme="blue"] {
+  --danger: #C62828;
+  --danger-soft: rgba(198, 40, 40, .16);
+  --danger-icon: #FF6B6B;
+  --danger-gradient: linear-gradient(135deg, #C62828, #8D3B2B);
+  --danger-border: rgba(198, 40, 40, .45);
+  --primary: #1565C0;
+  --primary-light: #29B6F6;
+  --primary-dark: #0D47A1;
+  --secondary: #29B6F6;
+
+  --bg: #0A2E5C;
+  --bg-image:
+    radial-gradient(ellipse 70% 50% at 85% 0%, rgba(41, 182, 246, .20), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 5% 100%, rgba(21, 101, 192, .28), transparent 65%),
+    linear-gradient(rgba(41, 182, 246, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(41, 182, 246, .045) 1px, transparent 1px);
+
+  --surface: linear-gradient(145deg, #0F3A6E 0%, #0A2E5C 100%);
+  --surface-solid: #0D3566;
+  --surface-alt: rgba(41, 182, 246, .09);
+  --card-border: rgba(41, 182, 246, .30);
+  --divider: rgba(41, 182, 246, .20);
+
+  --text: #E3F2FD;
+  --text-strong: #FFFFFF;
+  --muted: #A8CAE8;
+  --on-primary: #FFFFFF;
+
+  --btn-bg: linear-gradient(135deg, #1565C0 0%, #1976D2 100%);
+  --btn-color: #FFFFFF;
+  --btn-shadow: 0 8px 24px rgba(41, 182, 246, .26);
+
+  --header-bg: rgba(10, 46, 92, .88);
+  --nav-bg: rgba(8, 40, 80, .94);
+  --input-bg: rgba(6, 34, 68, .72);
+  --shadow: 0 12px 32px rgba(3, 18, 38, .36);
+  --shadow-hover: 0 18px 42px rgba(41, 182, 246, .22);
+  --fav-color: #FFD166;
+  --status-open: #4ADE80;
+  --status-closed: #FCA5A5;
+  --status-open-text: #4ADE80;
+  --status-closed-text: #FCA5A5;
+
+  --splash-bg: radial-gradient(circle at 50% 40%, #124A8C 0%, #0A2E5C 52%, #051D3C 100%);
+  --splash-stroke: #1565C0;
+  --splash-spark: #29B6F6;
+  --splash-rings: #29B6F6;
+  --splash-emblem-bg: linear-gradient(145deg, #1565C0, #0D47A1);
+  --splash-emblem-color: #FFFFFF;
+  --splash-glow: rgba(41, 182, 246, .32);
+  --switcher-bg: rgba(15, 58, 110, .72);
+}
+
+/* ---------- السمة 2: وردي رملي + أخضر زيتي هادئ (مستوحاة من Nia) ---------- */
+html[data-theme="rose_sand_olive"],
+html[data-theme="light"],
+html[data-theme="red"] {
+  --danger: #B5544A;
+  --danger-soft: rgba(181, 84, 74, .12);
+  --danger-icon: #A8433A;
+  --danger-gradient: linear-gradient(135deg, #B5544A, #8E3E36);
+  --danger-border: rgba(181, 84, 74, .40);
+  --lightbox-bg: rgba(43, 35, 32, .96);
+  /* اللوحة المستخلصة */
+  --bg: #FBF6F2;
+  --bg-gradient: linear-gradient(135deg, #FBF6F2 0%, #F4EAE3 50%, #EFE3DB 100%);
+  --bg-image:
+    radial-gradient(ellipse 62% 45% at 88% 0%, rgba(201, 143, 115, .10), transparent 62%),
+    radial-gradient(ellipse 58% 45% at 6% 100%, rgba(111, 138, 106, .09), transparent 65%),
+    var(--bg-gradient);
+  --card: #FFFFFF;
+  --card-soft: #F9F1EC;
+  --primary: #7A4A3A;
+  --primary-hover: #5E3629;
+  --accent: #6F8A6A;
+  --accent-soft: #A8BFA3;
+  --highlight: #C98F73;
+  --text: #2B2320;
+  --text-muted: #7D6E67;
+  --border: rgba(122, 74, 58, 0.12);
+  --shadow: 0 8px 30px rgba(122, 74, 58, 0.10);
+  --button-primary-bg: #7A4A3A;
+  --button-primary-text: #FFFFFF;
+  --button-secondary-bg: #EFE3DB;
+  --button-secondary-text: #5E3629;
+  --success-open: #6F8A6A;
+  --danger-closed: #B5544A;
+
+  /* ربط اللوحة بمتغيرات التطبيق */
+  --primary-light: #7A4A3A;   /* النص الصغير البني وردي يحقق تباين AA */
+  --primary-dark: #5E3629;
+  --secondary: #6F8A6A;       /* الأخضر الزيتي للشارات والحالات الإيجابية */
+  --surface: #FFFFFF;
+  --surface-solid: #FFFFFF;
+  --surface-alt: #F9F1EC;
+  --card-border: rgba(122, 74, 58, 0.12);
+  --divider: rgba(122, 74, 58, 0.12);
+
+  --text-strong: #2B2320;
+  --muted: #74655E;           /* تعتيم طفيف عن #7D6E67 لضمان WCAG AA على #F9F1EC */
+  --on-primary: #FFFFFF;
+
+  --btn-bg: #7A4A3A;
+  --btn-color: #FFFFFF;
+  --btn-shadow: 0 8px 24px rgba(122, 74, 58, .20);
+
+  --header-bg: rgba(251, 246, 242, .94);
+  --nav-bg: rgba(255, 255, 255, .96);
+  --input-bg: #FFFFFF;
+  --shadow-hover: 0 14px 36px rgba(122, 74, 58, .16);
+  --fav-color: #A66045;
+  --status-open: #6F8A6A;
+  --status-closed: #B5544A;
+  --status-open-text: #4E6949; /* AA للنص الصغير على الخلفية الرملية */
+  --status-closed-text: #A8433A;
+
+  --splash-bg: radial-gradient(circle at 50% 38%, #FBF6F2 0%, #F4EAE3 58%, #EFE3DB 100%);
+  --splash-stroke: #7A4A3A;
+  --splash-spark: #6F8A6A;
+  --splash-rings: #C98F73;
+  --splash-emblem-bg: linear-gradient(145deg, #7A4A3A, #5E3629);
+  --splash-emblem-color: #FFFFFF;
+  --splash-glow: rgba(122, 74, 58, .18);
+  --switcher-bg: rgba(255, 255, 255, .92);
+}
+
+/* ---------- السمة 3: زمردي داكن + عاجي + ذهبي (مستوحاة من Noor) ---------- */
+html[data-theme="emerald_ivory_gold"],
+html[data-theme="blackgold"],
+html[data-theme="gold"] {
+  --danger: #C96A5A;
+  --danger-soft: rgba(201, 106, 90, .16);
+  --danger-icon: #EDA194;
+  --danger-gradient: linear-gradient(135deg, #C96A5A, #A34F42);
+  --danger-border: rgba(201, 106, 90, .45);
+  --lightbox-bg: rgba(10, 31, 26, .96);
+  /* اللوحة المستخلصة */
+  --bg: #0F2A24;
+  --bg-gradient: linear-gradient(160deg, #12332B 0%, #0F2A24 55%, #0A1F1A 100%);
+  --bg-image:
+    radial-gradient(ellipse 65% 45% at 85% 0%, rgba(212, 175, 106, .12), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 5% 100%, rgba(127, 166, 149, .09), transparent 65%),
+    var(--bg-gradient);
+  --card: #16382F;
+  --card-soft: #F7F1E3;
+  --card-ivory: #F7F1E3;
+  --primary: #D4AF6A;
+  --primary-hover: #E5C688;
+  --accent: #3E6B5C;
+  --accent-soft: #7FA695;
+  --text: #F5EFE2;
+  --text-on-ivory: #1E2B26;
+  --text-muted: #B8C7BF;
+  --border: rgba(212, 175, 106, 0.22);
+  --glow: 0 0 24px rgba(212, 175, 106, 0.18);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --button-primary-bg: #D4AF6A;
+  --button-primary-text: #0F2A24;
+  --button-secondary-bg: #F7F1E3;
+  --button-secondary-text: #1E2B26;
+  --success-open: #7FA695;
+  --danger-closed: #C96A5A;
+
+  /* ربط اللوحة بمتغيرات التطبيق */
+  --primary-light: #E5C688;
+  --primary-dark: #D4AF6A;
+  --secondary: #7FA695;
+  --surface: #16382F;
+  --surface-solid: #16382F;
+  --surface-alt: #1E463B;
+  --card-border: rgba(212, 175, 106, 0.22);
+  --divider: rgba(212, 175, 106, 0.18);
+
+  --text-strong: #F7F1E3;
+  --muted: #B8C7BF;
+  --on-primary: #0F2A24;
+
+  --btn-bg: #D4AF6A;
+  --btn-color: #0F2A24;
+  --btn-shadow: 0 8px 24px rgba(212, 175, 106, .18);
+
+  --header-bg: rgba(15, 42, 36, .92);
+  --nav-bg: rgba(10, 31, 26, .96);
+  --input-bg: #12332B;
+  --shadow-hover: 0 14px 34px rgba(212, 175, 106, .16);
+  --fav-color: #D4AF6A;
+  --status-open: #7FA695;
+  --status-closed: #C96A5A;
+  --status-open-text: #A8CDBB; /* AA للنص الصغير على الزمردي الداكن */
+  --status-closed-text: #EDA194;
+
+  --splash-bg: radial-gradient(circle at 50% 40%, #16382F 0%, #0F2A24 58%, #0A1F1A 100%);
+  --splash-stroke: #0F2A24;
+  --splash-spark: #D4AF6A;
+  --splash-rings: #E5C688;
+  --splash-emblem-bg: linear-gradient(145deg, #D4AF6A, #E5C688);
+  --splash-emblem-color: #0F2A24;
+  --splash-glow: rgba(212, 175, 106, .22);
+  --switcher-bg: rgba(22, 56, 47, .88);
+}

@@ -1,0 +1,9 @@
+{
+  "privacyNote": "جميع الصور المنشورة في هذا المعرض بموافقة المرضى الخطية، ولا تُعرض أي صورة دون إذن صريح. لا تُنشر أي بيانات تعريفية للمرضى.",
+  "privacyNote_en": "All photos in this gallery are published with written patient consent; no photo is shown without explicit permission, and no identifying patient information is published.",
+  "watermarkText": "عيادة د. تغريد سعد أبو حطب",
+  "watermarkEnabled": true,
+  "note": "يُضاف المعرض عند توفير صور حالات معتمدة من المرضى. لإضافة حالة، ضع الصورتين في assets/before-after/ ثم أضف عنصراً إلى مصفوفة cases أدناه.",
+  "note_en": "The gallery will be added once approved case photos with patient consent are available. To add a case, place both images in assets/before-after/ and add an entry to the cases array below.",
+  "cases": []
+}

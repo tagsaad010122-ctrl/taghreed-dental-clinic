@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصدير أيقونات وهوية العيادة</title>
+<style>
+  body{font-family:Cairo,'Segoe UI',Tahoma,Arial,sans-serif;background:#FBF6F2;color:#2B2320;margin:0;padding:24px;line-height:1.8}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:1.6rem;color:#7A4A3A} p{margin:0 0 18px;color:#74655E}
+  .card{background:#fff;border:1px solid rgba(122,74,58,.12);border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 8px 30px rgba(122,74,58,.08)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+  button{appearance:none;border:0;border-radius:14px;padding:12px 16px;background:#7A4A3A;color:#fff;font:700 14px Cairo,Segoe UI,sans-serif;cursor:pointer}
+  button:hover{background:#5E3629}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .muted{font-size:.85rem;color:#74655E}
+  canvas{display:none}
+  .ok{color:#6F8A6A;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>تصدير أصول هوية عيادة د. تغريد سعد أبو حطب</h1>
+  <p>أداة محلية تعمل داخل المتصفح (بدون إنترنت وبدون رفع أي بيانات). اختر الأصل ثم صدّر المقاسات.</p>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">أيقونة التطبيق (PNG)</h3>
+    <p class="muted">المصدر: SVG من مجلد <code>brand/icons/</code>. يتم التصدير بمقاسات PWA/سطح المكتب.</p>
+    <div class="row">
+      <label>السمة:
+        <select id="iconTheme">
+          <option value="app-icon-blue.svg">أزرق طبي (افتراضي للتطبيق)</option>
+          <option value="app-icon-emerald.svg">زمردي ذهبي</option>
+          <option value="app-icon-rose.svg">وردي رملي</option>
+          <option value="app-icon-maskable-blue.svg">Maskable أزرق</option>
+          <option value="app-icon-maskable-emerald.svg">Maskable زمردي</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <button onclick="exportIconSizes()">تصدير PNG (1024/512/192/180/32/16)</button>
+      <button onclick="exportFaviconIco()">تصدير favicon.ico</button>
+    </div>
+    <div id="iconStatus" class="muted" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">سوشيال ميديا (PNG)</h3>
+    <div class="row">
+      <label>الأصل:
+        <select id="socialSrc">
+          <option value="social/profile-emerald.svg">صورة الملف - زمردي</option>
+          <option value="social/profile-rose.svg">صورة الملف - وردي رملي</option>
+          <option value="social/profile-blue.svg">صورة الملف - أزرق</option>
+          <option value="social/cover-emerald.svg">الغلاف - زمردي</option>
+          <option value="social/cover-rose.svg">الغلاف - وردي رملي</option>
+          <option value="social/cover-blue.svg">الغلاف - أزرق</option>
+        </select>
+      </label>
+      <button onclick="exportSocial()">تصدير PNG</button>
+    </div>
+    <div id="socialStatus" class="muted" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">الشعارات (PNG شفاف)</h3>
+    <p class="muted">تصدير الشعارات SVG إلى PNG بخلفية شفافة للاستخدام في العروض والطباعة الرقمية.</p>
+    <div class="row">
+      <label>الشعار:
+        <select id="logoSrc">
+          <option value="logo-horizontal-emerald.svg">أفقي - زمردي</option>
+          <option value="logo-horizontal-blue.svg">أفقي - أزرق</option>
+          <option value="logo-horizontal-rose.svg">أفقي - وردي رملي</option>
+          <option value="logo-horizontal-mono-dark.svg">أفقي - أحادي داكن</option>
+          <option value="logo-horizontal-mono-light.svg">أفقي - أحادي فاتح</option>
+          <option value="logo-stacked-emerald.svg">عمودي - زمردي</option>
+          <option value="logo-stacked-blue.svg">عمودي - أزرق</option>
+          <option value="logo-stacked-rose.svg">عمودي - وردي رملي</option>
+          <option value="logo-stacked-mono-dark.svg">عمودي - أحادي داكن</option>
+          <option value="logo-stacked-mono-light.svg">عمودي - أحادي فاتح</option>
+        </select>
+      </label>
+      <label>العرض(px): <input id="logoW" type="number" value="2048" min="256" max="4096" style="width:100px;padding:8px;border-radius:10px;border:1px solid #ddd"></label>
+      <button onclick="exportLogo()">تصدير PNG</button>
+    </div>
+    <div id="logoStatus" class="muted" style="margin-top:10px"></div>
+  </div>
+</div>
+<canvas id="c"></canvas>
+<script>
+async function loadSvg(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('تعذر تحميل: ' + url);
+  return await res.text();
+}
+function svgToImage(svgText) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('تعذر رسم SVG'));
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
+  });
+}
+async function renderPng(svgUrl, width, height) {
+  const svg = await loadSvg(svgUrl);
+  const img = await svgToImage(svg);
+  const canvas = document.getElementById('c');
+  canvas.width = width; canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,width,height);
+  ctx.drawImage(img, 0, 0, width, height);
+  return await new Promise(r => canvas.toBlob(r, 'image/png'));
+}
+function downloadBlob(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+async function exportIconSizes() {
+  const src = 'icons/' + document.getElementById('iconTheme').value;
+  const sizes = [1024,512,192,180,32,16];
+  const status = document.getElementById('iconStatus');
+  status.textContent = 'جارٍ التصدير...';
+  for (const s of sizes) {
+    const blob = await renderPng(src, s, s);
+    const base = document.getElementById('iconTheme').value.includes('maskable') ? 'app-icon-maskable' : 'app-icon';
+    downloadBlob(blob, base + '-' + s + '.png');
+    await new Promise(r => setTimeout(r, 250));
+  }
+  status.innerHTML = '<span class="ok">تم تصدير المقاسات: 1024, 512, 192, 180, 32, 16</span>';
+}
+async function exportFaviconIco() {
+  // ملف ICO يحتوي على مقاسات متعددة (16,32,48,64,128,256) مغلّفة بصيغة PNG داخل حاوية ICO
+  const status = document.getElementById('iconStatus');
+  status.textContent = 'جارٍ توليد favicon.ico بالمقاسات المتعددة...';
+  const sizes = [16, 32, 48, 64, 128, 256];
+  const pngs = [];
+  for (const s of sizes) {
+    const blob = await renderPng('icons/favicon.svg', s, s);
+    pngs.push({ s, bytes: new Uint8Array(await blob.arrayBuffer()) });
+    if (s === 16 || s === 32) downloadBlob(blob, 'favicon-' + s + 'x' + s + '.png');
+  }
+  const count = pngs.length;
+  const headerSize = 6 + 16 * count;
+  let offset = headerSize;
+  const total = headerSize + pngs.reduce((n,p)=>n+p.bytes.length,0);
+  const buf = new ArrayBuffer(total);
+  const v = new DataView(buf);
+  const u8 = new Uint8Array(buf);
+  v.setUint16(0, 0, true); v.setUint16(2, 1, true); v.setUint16(4, count, true);
+  pngs.forEach((p, i) => {
+    const e = 6 + i*16;
+    u8[e] = p.s >= 256 ? 0 : p.s;
+    u8[e+1] = p.s >= 256 ? 0 : p.s;
+    u8[e+2]=0; u8[e+3]=0;
+    v.setUint16(e+4,1,true); v.setUint16(e+6,32,true);
+    v.setUint32(e+8,p.bytes.length,true); v.setUint32(e+12,offset,true);
+    u8.set(p.bytes, offset); offset += p.bytes.length;
+  });
+  downloadBlob(new Blob([buf], {type:'image/x-icon'}), 'favicon.ico');
+  status.innerHTML = '<span class="ok">تم التصدير: favicon.ico (16/32/48/64/128/256) + PNG 16/32</span><br><span class="muted">ملاحظة: ملف .icns (macOS) يُنتَج من PNG 512 عبر أداة iconutil على macOS.</span>';
+}
+async function exportSocial() {
+  const src = document.getElementById('socialSrc').value;
+  const status = document.getElementById('socialStatus');
+  status.textContent = 'جارٍ التصدير...';
+  const isCover = src.includes('cover');
+  const w = isCover ? 1640 : 1024;
+  const h = isCover ? 856 : 1024;
+  const blob = await renderPng(src, w, h);
+  downloadBlob(blob, src.split('/').pop().replace('.svg', '.png'));
+  status.innerHTML = '<span class="ok">تم التصدير: ' + w + '×' + h + '</span>';
+}
+async function exportLogo() {
+  const src = document.getElementById('logoSrc').value;
+  const w = parseInt(document.getElementById('logoW').value, 10) || 2048;
+  const status = document.getElementById('logoStatus');
+  status.textContent = 'جارٍ التصدير...';
+  const svg = await loadSvg(src);
+  const vb = svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  const h = Math.round(w * (vb[3]/vb[2]));
+  const blob = await renderPng(src, w, h);
+  downloadBlob(blob, src.replace('.svg', '') + '-' + w + '.png');
+  status.innerHTML = '<span class="ok">تم التصدير: ' + w + '×' + h + ' (خلفية شفافة)</span>';
+}
+</script>
+</body>
+</html>

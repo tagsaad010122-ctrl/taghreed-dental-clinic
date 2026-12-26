@@ -1,0 +1,62 @@
+{
+  "privacyNote": "الإجابات العامة توعوية، ولا تغني عن استشارة الطبيبة لحالتك الخاصة.",
+  "privacyNote_en": "General answers are educational and do not replace a personal consultation with the doctor.",
+  "items": [
+    {
+      "id": "f1",
+      "question": "هل أحتاج إلى موعد مسبق؟",
+      "question_en": "Do I need an appointment in advance?",
+      "answer": "يُفضّل الحجز مسبقاً عبر واتساب أو الاتصال بالعيادة لتنظيم وقتك وتقليل الانتظار، ويمكنك الاستفسار عن الإمكانية في نفس اليوم.",
+      "answer_en": "Booking in advance via WhatsApp or by calling the clinic is recommended to organize your time and reduce waiting, but you may also ask about same-day availability."
+    },
+    {
+      "id": "f2",
+      "question": "ما هي أوقات العمل؟",
+      "question_en": "What are the clinic hours?",
+      "answer": "العيادة مفتوحة من السبت إلى الخميس من الساعة 2 ظهراً حتى 8 مساءً، والجمعة مغلق. يُعرض مؤشر «مفتوح الآن» في الصفحة الرئيسية تلقائياً.",
+      "answer_en": "The clinic is open Saturday to Thursday from 2 PM to 8 PM and closed on Friday. An 'Open now' indicator is shown automatically on the home page."
+    },
+    {
+      "id": "f3",
+      "question": "هل تقبل العيادة التأمين الصحي؟",
+      "question_en": "Does the clinic accept health insurance?",
+      "answer": "تختلف تفاصيل التغطية حسب شركة التأمين ونوع الخدمة. يُرجى التواصل مع العيادة عبر واتساب أو الهاتف للتحقق قبل الحضور، وإحضار بطاقة التأمين معك.",
+      "answer_en": "Coverage details vary by insurance provider and type of service. Please contact the clinic via WhatsApp or phone to verify before your visit and bring your insurance card with you."
+    },
+    {
+      "id": "f4",
+      "question": "كم تستغرق جلسة التقويم؟",
+      "question_en": "How long does an orthodontic appointment take?",
+      "answer": "تستغرق الجلسة عادةً بين 30 و60 دقيقة حسب نوع التعديل وعدد الأسنان، ويُحدّد الطبيب مدة العلاج وعدد الزيارات بعد الفحص والصور التشخيصية.",
+      "answer_en": "A session usually takes 30 to 60 minutes depending on the type of adjustment and the number of teeth involved. The doctor determines treatment duration and the number of visits after examination and diagnostic imaging."
+    },
+    {
+      "id": "f5",
+      "question": "هل زراعة الأسنان مؤلمة؟",
+      "question_en": "Is dental implant placement painful?",
+      "answer": "تُجرى الزراعة تحت تخدير موضعي، ويشعر معظم المرضى بانزعاج خفيف يمكن السيطرة عليه بالمسكنات الموصوفة. تختلف الاستجابة من حالة لأخرى وتُشرح التفاصيل قبل الإجراء.",
+      "answer_en": "Implant placement is performed under local anesthesia, and most patients feel mild discomfort manageable with prescribed painkillers. Responses vary from case to case, and details are explained before the procedure."
+    },
+    {
+      "id": "f6",
+      "question": "كيف أحافظ على نظافة الأسنان بعد الحشو؟",
+      "question_en": "How do I keep my teeth clean after a filling?",
+      "answer": "ابدأ بتنظيف لطيف بعد زوال التخدير، واستخدم فرشاة ناعمة مع معجون الفلورايد مرتين يومياً، وتجنّب المضغ على الجهة المعالجة مباشرة حتى تُوجّهك الطبيبة بغير ذلك.",
+      "answer_en": "Start with gentle cleaning once the anesthesia wears off, use a soft brush with fluoride toothpaste twice a day, and avoid chewing on the treated side unless the doctor advises otherwise."
+    },
+    {
+      "id": "f7",
+      "question": "أين تقع العيادة؟",
+      "question_en": "Where is the clinic located?",
+      "answer": "بجوار مسجد السبعة - قرية ديبي - رشيد. يتوفر رابط يفتح الموقع على خرائط Google من صفحة «عن الطبيبة والعيادة».",
+      "answer_en": "Next to Al-Sabaa Mosque - Deibi Village - Rashid. A link to open the location in Google Maps is available on the 'About the Doctor & Clinic' page."
+    },
+    {
+      "id": "f8",
+      "question": "كيف أعرف تكلفة العلاج؟",
+      "question_en": "How can I find out the cost of treatment?",
+      "answer": "تُحدّد التكلفة التقريبية بعد الفحص لأن كل حالة فريدة وقد تحتاج خطة علاجية مخصصة. يمكنك التواصل مع العيادة للاستفسار عن الخدمة المطلوبة.",
+      "answer_en": "An indicative cost is determined after examination because every case is unique and may need an individualized treatment plan. You can contact the clinic to ask about the service you need."
+    }
+  ]
+}

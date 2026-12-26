@@ -1,0 +1,39 @@
+{
+  "appVersion": "2.0.0",
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-24",
+      "title": "تحديث شامل للتطبيق",
+      "title_en": "Comprehensive App Update",
+      "changes": [
+        "شاشة افتتاحية متحركة متوافقة مع السمات الثلاث",
+        "أقسام جديدة: طوارئ الأسنان، بطاقة المريض، قائمة قبل الحضور، الأسئلة الشائعة، نصائح يومية، الخدمات، رأيك يهمنا، ما الجديد وسياسة الخصوصية",
+        "مؤشر حي لمفتوح/مغلق حسب توقيت القاهرة",
+        "تحكم بحجم الخط والمفضلة والتذكيرات محلياً على جهازك"
+      ],
+      "changes_en": [
+        "Animated splash screen compatible with all three themes",
+        "New sections: Dental Emergency, Patient Card, Pre-Visit Checklist, FAQ, Daily Tips, Services, Feedback, What's New, and Privacy Policy",
+        "Live open/closed status indicator based on Cairo time",
+        "Local text size, favorites, and care reminders stored on your device"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-01-01",
+      "title": "الإطلاق الأول",
+      "title_en": "Initial Release",
+      "changes": [
+        "مكتبة المواضيع التوعوية مع الشرائح وملفات PDF",
+        "بيانات العيادة وأزرار التواصل والسمات الثلاث",
+        "العمل دون اتصال وإمكانية تثبيت التطبيق"
+      ],
+      "changes_en": [
+        "Educational topic library with slides and PDF files",
+        "Clinic details, contact buttons, and three color themes",
+        "Offline support and installable PWA"
+      ]
+    }
+  ]
+}

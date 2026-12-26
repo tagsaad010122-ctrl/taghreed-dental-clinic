@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16382F"/><stop offset="100%" stop-color="#0F2A24"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="820" cy="180" r="260" fill="#D4AF6A" opacity=".07"/>
+  <circle cx="180" cy="860" r="240" fill="#D4AF6A" opacity=".08"/>
+  <g transform="translate(256,170) scale(1.0)">
+    <g fill="none" fill-rule="evenodd">
+      <path d="M256 108c-34 0-58 18-76 18s-42-18-76-18c-52 0-92 40-92 96 0 44 14 84 30 124 14 34 28 66 54 66 20 0 28-16 40-40 10-20 20-42 44-42s34 22 44 42c12 24 20 40 40 40 26 0 40-32 54-66 16-40 30-80 30-124 0-56-40-96-92-96Z" fill="#F7F1E3"/>
+      <path d="M168 176c10-14 28-24 48-24" stroke="#D4AF6A" stroke-width="10" stroke-linecap="round"/>
+      <path d="M286 350c22-10 38-26 38-54" stroke="#D4AF6A" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+    </g>
+    <path d="M128 388c34 28 78 44 128 44s94-16 128-44" fill="none" stroke="#D4AF6A" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <text x="512" y="760" text-anchor="middle" direction="rtl" font-family="Cairo,'Noto Naskh Arabic','Segoe UI',Arial,sans-serif" font-size="54" font-weight="700" fill="#F5EFE2">عيادة د. تغريد سعد أبو حطب</text>
+  <text x="512" y="815" text-anchor="middle" direction="rtl" font-family="Cairo,'Noto Naskh Arabic','Segoe UI',Arial,sans-serif" font-size="28" font-weight="600" fill="#B8C7BF">طب وجراحة الفم وتقويم الأسنان</text>
+</svg>

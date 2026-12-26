@@ -1,0 +1,245 @@
+{
+  "categories": {
+    "daily": "Daily Care & Prevention",
+    "gum": "Gums & Cleaning",
+    "treatment": "Treatments & Restorations",
+    "ortho": "Orthodontics",
+    "kids": "Children's Dentistry",
+    "emergency": "Pain & Emergencies",
+    "general": "General Health & Education"
+  },
+  "topics": {
+    "t01": {
+      "title": "Mistakes to Avoid in Oral Care",
+      "summary": "A comprehensive guide from Dr. Taghreed Saad Abu Hatab Dental Clinic in educational slides highlighting nine common harmful habits, such as skipping brushing before bed and excessive sugar intake. Each problem is paired with practical advice and simple solutions to protect your smile, alongside reminders about regular check-ups and not ignoring signs of pain or bleeding."
+    },
+    "t02": {
+      "title": "Choosing Antibiotics and Anti-inflammatories for Oral Infections",
+      "summary": "A clinical guide explaining the appropriate use of antibiotics and anti-inflammatory drugs in dentistry, including first-line options such as amoxicillin, safe alternatives for penicillin-allergic patients, and when to escalate medication versus rely on surgical drainage alone. It also distinguishes analgesic and enzyme options and warns about danger signs requiring immediate hospital referral, helping prevent antimicrobial resistance."
+    },
+    "t03": {
+      "title": "The Link Between Gum Inflammation and Fever",
+      "summary": "An organized medical guide explaining how inflammatory cytokines from gum infection can enter the bloodstream and affect the brain's temperature-regulating center, showing that dental problems can trigger a whole-body response. It distinguishes mild fever from emergencies requiring immediate care and outlines a treatment plan including deep cleaning and follow-up."
+    },
+    "t04": {
+      "title": "Preparing Children for Their First Dental Visit",
+      "summary": "A guide for parents on the ideal timing of a child's first dental visit and how to prepare psychologically through play and positive stories to reduce fear. It walks through the steps of the examination, the parents' role in staying calm and avoiding frightening words, advice for children with special needs, and follow-up care to make dental visits a positive habit."
+    },
+    "t05": {
+      "title": "10 Habits for Oral Health",
+      "summary": "Ten practical daily habits that protect teeth and gums, from correct brushing and flossing to diet, hydration, and regular dental check-ups."
+    },
+    "t06": {
+      "title": "10 Home Remedies to Relieve Tooth Sensitivity",
+      "summary": "A guide to ten simple, safe home approaches for sensitive teeth, starting with the causes of enamel wear and including saltwater rinses, soothing foods, and essential-oil options. It emphasizes prevention through healthy habits and stresses seeing a dentist if pain persists or warning signs appear."
+    },
+    "t07": {
+      "title": "Brushing Mistakes",
+      "summary": "Common toothbrushing errors and how to correct them: brushing too hard, using the wrong brush or technique, neglecting the gum line and tongue, and timing brushes incorrectly around meals."
+    },
+    "t08": {
+      "title": "Tartar Removal",
+      "summary": "An educational slide series explaining the difference between plaque and calculus (tartar), why hardened deposits cannot be removed at home, and why professional ultrasonic scaling is needed to prevent gum bleeding and bone loss. It also addresses common myths and aftercare tips."
+    },
+    "t09": {
+      "title": "Baby Teeth and Why They Matter",
+      "summary": "An awareness slideshow for parents correcting the misconception that primary teeth are unimportant. It explains their essential roles in speech, chewing, and holding space for permanent teeth and guiding jaw growth, and closes with preventive advice and an eruption timeline."
+    },
+    "t10": {
+      "title": "Missing Teeth",
+      "summary": "An overview of the consequences of missing teeth and the main replacement options — implants, bridges, and dentures — including how each is chosen based on bone support, adjacent teeth, and overall oral health."
+    },
+    "t11": {
+      "title": "Broken Teeth",
+      "summary": "Immediate steps for a chipped, cracked, or fractured tooth, how to preserve a broken fragment, warning signs that require urgent care, and the restorative treatments available after assessment."
+    },
+    "t12": {
+      "title": "Foods That Benefit Your Teeth",
+      "summary": "A guide to tooth-friendly foods and nutrients that support enamel and gums, and how limiting frequent sugary or acidic snacks helps prevent decay."
+    },
+    "t13": {
+      "title": "Warning Signs That Require an Immediate Dental Visit",
+      "summary": "A digital slide series introducing key warning signs — pain, bleeding, and swelling — with simple explanations of their causes and what to do to prevent the condition from worsening. It also highlights the importance of routine check-ups even in the absence of pain."
+    },
+    "t14": {
+      "title": "Plaque vs. Calculus",
+      "summary": "A slide series clarifying the difference between soft, sticky bacterial plaque that can be brushed away at home and hardened calculus that requires professional cleaning. It focuses on daily prevention, dispels common myths, and explains how neglected deposits lead to gum disease and tooth loss."
+    },
+    "t15": {
+      "title": "Plaque and Tartar and How to Prevent Them",
+      "summary": "A social-media educational campaign design covering the risks of plaque and tartar buildup across eight consecutive slides: definition, harms, common accumulation sites, treatment and prevention, and myth-busting, closing with clinic contact details."
+    },
+    "t16": {
+      "title": "The Timeline of Tooth Development",
+      "summary": "A presentation tracing tooth development from fetal formation through infancy, the mixed dentition stage, and the eruption of permanent molars and wisdom teeth in young adulthood, with age-appropriate care and orthodontic prevention advice."
+    },
+    "t17": {
+      "title": "Regular Fillings vs. Root Canal Treatment",
+      "summary": "An educational resource explaining tooth anatomy and how the depth of decay determines the needed treatment: a simple filling restores surface layers, while root canal treatment addresses deep pulp inflammation and severe pain. It stresses the importance of a crown after pulp therapy and encourages early examination to preserve natural teeth."
+    },
+    "t18": {
+      "title": "Pregnancy and Dentistry",
+      "summary": "An awareness guide correcting misconceptions about dental care during pregnancy, explaining hormonal changes in the gums, why safe dental treatment is important, and how untreated maternal oral infection can affect the baby. It includes daily care tips, a timing chart for dental procedures, and the value of transparent communication with your dentist."
+    },
+    "t19": {
+      "title": "Caring for Dentures",
+      "summary": "A slide series teaching the correct way to care for dentures: daily cleaning, overnight soaking, avoiding hot water, preventing fungal infections, avoiding common mistakes, and scheduling regular follow-ups."
+    },
+    "t20": {
+      "title": "Gaps Between Teeth",
+      "summary": "Why gaps occur between teeth, whether they affect function and gum health, and the options available to close them, such as orthodontics, bonding, or veneers."
+    },
+    "t21": {
+      "title": "Rampant Caries vs. Nursing Caries in Children",
+      "summary": "An awareness series distinguishing rampant early childhood caries, which spreads rapidly across many teeth, from nursing caries associated with nighttime feeding, which often spares the lower incisors thanks to tongue and saliva protection. It outlines prevention and treatment, emphasizing oral hygiene from the first day, limiting sugars, and avoiding feeding during sleep."
+    },
+    "t22": {
+      "title": "Vitamins and Minerals for Stronger Enamel",
+      "summary": "Twelve visual slides explaining the link between nutrition and oral health, covering the role of vitamins and minerals in strengthening enamel, preventing gum bleeding, and speeding healing of mouth sores, with practical food and habit advice."
+    },
+    "t23": {
+      "title": "Toothache and Its Connection to the Ear",
+      "summary": "Why dental pain is often felt in the ear, how to distinguish tooth-related pain from ear conditions, and which symptoms call for an urgent dental or medical assessment."
+    },
+    "t24": {
+      "title": "Acidic Drinks",
+      "summary": "How acidic beverages erode tooth enamel, why frequency matters as much as quantity, and practical ways to reduce damage such as using a straw, rinsing with water, and waiting before brushing."
+    },
+    "t25": {
+      "title": "Oral Signs of Systemic Diseases",
+      "summary": "An overview of how conditions such as diabetes, nutritional deficiencies, and immune disorders can show up in the mouth, and why dentists may be the first to notice early warning signs."
+    },
+    "t26": {
+      "title": "Soft vs. Hard Toothbrushes",
+      "summary": "A comparison of soft and hard bristles explaining why a soft brush is recommended to protect gums and enamel, along with guidance on brush head size, replacement, and gentle technique."
+    },
+    "t27": {
+      "title": "Gum Disease and Its Warning Signs",
+      "summary": "A visual slide series explaining the difference between simple gingivitis and advanced periodontitis, highlighting warning signs such as bleeding, gum recession, and tooth mobility, plus risk factors and guidance on seeking specialist care before the condition worsens."
+    },
+    "t28": {
+      "title": "The Effect of Diabetes on Teeth",
+      "summary": "How high blood sugar increases the risk of gum disease, dry mouth, and delayed healing, and why regular dental care and good glycemic control work together to protect oral health."
+    },
+    "t29": {
+      "title": "Correcting Harmful Daily Habits",
+      "summary": "An awareness guide correcting everyday habits that silently damage oral health, such as aggressive brushing, skipping flossing, and using teeth to open packages or bite hard objects, with simple preventive replacements and a reminder to see the dentist every six months."
+    },
+    "t30": {
+      "title": "Teaching Children to Brush Their Teeth",
+      "summary": "Practical age-based steps for teaching children to brush properly, choosing the right toothbrush and fluoride toothpaste, making brushing fun, and supervising until they have the dexterity to do it alone."
+    },
+    "t31": {
+      "title": "Orthodontic Treatment",
+      "summary": "An introduction to orthodontics: how misalignment and bite problems are assessed, the types of appliances and aligners available, expected treatment duration, and the importance of careful cleaning during treatment."
+    },
+    "t32": {
+      "title": "Gum Swelling or Redness",
+      "summary": "An educational slide series on swollen or red gums covering common causes such as plaque buildup and gingivitis, warning signs that need prompt dental evaluation, gentle home care, and the importance of professional cleaning and follow-up."
+    },
+    "t33": {
+      "title": "Tooth Sensitivity",
+      "summary": "Why teeth become sensitive to hot, cold, sweet, or acidic foods, how exposed dentin and enamel wear cause pain, and practical ways to reduce sensitivity alongside professional treatment options."
+    },
+    "t34": {
+      "title": "Blood Allergies and Antibiotics",
+      "summary": "An awareness series on antibiotic allergy in dentistry, covering drugs that may trigger immune reactions such as penicillin, symptoms ranging from mild rash to anaphylaxis, safe alternatives a dentist can choose, and the importance of disclosing your medical history before any procedure."
+    },
+    "t35": {
+      "title": "Amazing Facts About Teeth",
+      "summary": "Interesting, evidence-based facts about tooth enamel, saliva, unique fingerprints of every smile, and lifelong oral care."
+    },
+    "t36": {
+      "title": "Dental Abscess",
+      "summary": "A simplified, organized slide series explaining dental abscess as a bacterial pus collection: its types and causes such as deep decay, danger symptoms and potentially life-threatening complications if left untreated, and treatments including root canal therapy or surgical drainage. It also corrects the myth that antibiotics alone are enough."
+    },
+    "t37": {
+      "title": "Dental Abscess — Detailed Guide",
+      "summary": "A comprehensive educational guide covering five types of dental abscess and their causes, distinguishing infections of the tooth root, gums, and wisdom tooth. It highlights warning signs and serious complications including sepsis, and stresses that prompt professional diagnosis and treatment — not painkillers or home remedies — are the only safe solution."
+    },
+    "t38": {
+      "title": "Bad Breath (Halitosis)",
+      "summary": "A slide series on bad breath explaining its mainly oral causes and offering practical advice: correct brushing, flossing, tongue cleaning, drinking water, and regular dental visits, while correcting common myths that can harm oral health."
+    },
+    "t39": {
+      "title": "Dental Implants",
+      "summary": "How dental implants replace missing teeth, who is a suitable candidate, the stages of assessment and placement, and how to care for implants long term."
+    },
+    "t40": {
+      "title": "Lost Filling or Crown",
+      "summary": "An awareness guide on common causes of a lost filling or crown — material failure, decay at the margins, or excessive biting force — and what to do immediately to protect the exposed tooth: avoid chewing on that side, clean gently, keep the lost piece if found, and see the clinic promptly. Never try to glue a crown or filling back in yourself."
+    },
+    "t41": {
+      "title": "Jaw Dislocation",
+      "summary": "How to recognize a dislocated jaw, what immediate first-aid steps are safe, why you should not force it back yourself, and when to seek urgent medical or dental care."
+    },
+    "t42": {
+      "title": "Severe Sensitivity After a New Filling — Complete Guide",
+      "summary": "A comprehensive slide guide explaining that mild temporary discomfort after a new filling is a common adaptation, while setting out clear criteria for distinguishing it from conditions needing immediate care such as abscess or spontaneous pain. It covers technical causes like a high filling or pulp inflammation and offers home-care advice alongside in-clinic treatment options."
+    },
+    "t43": {
+      "title": "Teeth Grinding (Bruxism)",
+      "summary": "Causes and warning signs of teeth grinding and clenching, the damage it can cause to enamel and the jaw joint, and protective options such as a night guard and stress management."
+    },
+    "t44": {
+      "title": "Impacted Wisdom Tooth",
+      "summary": "An educational slide plan explaining the types and causes of impacted wisdom teeth, the symptoms and complications they can cause for neighboring teeth, and practical guidance on surgical removal, recovery, self-care, and common questions — encouraging early assessment."
+    },
+    "t45": {
+      "title": "The Correct Brushing Technique",
+      "summary": "An organized educational slide series detailing the correct way to brush from every angle, cleaning the tongue, flossing, and fluoride use, while warning against common mistakes that harm gums and enamel and giving preventive tips on brushing times and replacing your brush."
+    },
+    "t46": {
+      "title": "Home Remedies",
+      "summary": "A digital slide series presenting safe first-aid measures for toothache as temporary relief until professional care is available, such as saltwater rinses, cold compresses, and clove oil, with strict warnings against harmful practices. It clearly separates symptom relief from treating the cause and stresses that these steps do not replace a dental visit, especially with swelling or fever."
+    },
+    "t47": {
+      "title": "Mouthwash",
+      "summary": "What mouthwash can and cannot do, the difference between cosmetic and therapeutic rinses, how to use it correctly without replacing brushing and flossing, and when to ask your dentist for a specific recommendation."
+    },
+    "t48": {
+      "title": "Mouth Ulcers",
+      "summary": "A detailed slide outline explaining mouth ulcers and their causes, distinguishing common canker sores from infectious herpes, listing triggers such as stress and vitamin deficiencies, and offering practical home and medical care. It stresses seeking medical advice if an ulcer lasts more than three weeks."
+    },
+    "t49": {
+      "title": "Quick Response to Pediatric Dental Emergencies",
+      "summary": "A detailed parent guide on handling children's dental emergencies, distinguishing knocked-out baby teeth (which should not be replanted) from permanent teeth (which should be kept in milk and brought to the dentist immediately). It covers first aid for fractures and avulsion, warns against touching the root or storing a tooth in plain water, and offers preventive tips and a home emergency kit checklist."
+    },
+    "t50": {
+      "title": "When Is Tooth Extraction Necessary?",
+      "summary": "Common reasons a tooth may need to be removed, what to expect during the procedure, and the options available to replace it afterward."
+    },
+    "t51": {
+      "title": "Recovery Time After Wisdom Tooth Removal",
+      "summary": "A typical recovery timeline after wisdom tooth extraction, normal swelling and discomfort, self-care instructions, warning signs of complications, and when to contact the clinic."
+    },
+    "t52": {
+      "title": "Stages of Gum Disease",
+      "summary": "An educational guide split into slides tracing gum disease from healthy gums to tooth loss. It starts with bleeding gums as an early warning sign, explains the difference between reversible gingivitis and tissue and bone loss requiring surgical treatment, and provides a simple comparison chart, prevention tips, and clear guidance on when to visit the clinic immediately."
+    },
+    "t53": {
+      "title": "The Teething Stage in Infants",
+      "summary": "An awareness slideshow guiding parents through the teething timeline and normal symptoms, distinguishing them from illnesses needing immediate medical advice, and offering safe ways to soothe sore gums while warning against unsafe practices. It closes with the importance of early oral hygiene and an initial dental visit."
+    },
+    "t54": {
+      "title": "Common Dental Problems in Children",
+      "summary": "A parent guide focusing on the importance of early intervention between ages 6 and 8, explaining common orthodontic challenges such as crowding, irregular bites, and protrusion, their causes in habits or genetics, and practical prevention and hygiene advice."
+    },
+    "t55": {
+      "title": "Thumb Sucking",
+      "summary": "An awareness presentation for parents explaining that thumb sucking is a natural instinct in early years, identifying the critical age when it begins to affect tooth alignment and speech, and offering positive home strategies as well as specialist orthodontic appliances if the habit persists."
+    },
+    "t56": {
+      "title": "Complex Orthodontic Cases: Open Bite Combined with Class II Malocclusion",
+      "summary": "An overview of the challenges of treating an open bite together with a distal (Class II) bite, including diagnosis, growth considerations, and combined orthodontic treatment planning."
+    },
+    "t57": {
+      "title": "Permanent Tooth Erupting Behind a Baby Tooth",
+      "summary": "A parent guide to 'shark teeth' — when a permanent tooth emerges behind a baby tooth before it falls out. It explains the causes, offers practical home steps to encourage natural shedding, sets out the medical criteria for a dental visit and simple extraction to prevent crowding, and reassures families about the importance of regular follow-up."
+    },
+    "t58": {
+      "title": "Does Scaling Remove Tooth Enamel?",
+      "summary": "An educational resource correcting the myth that professional scaling weakens enamel. It explains the temporary sensitivity and apparent gaps that may follow cleaning, confirms that instruments are designed to remove bacterial deposits without damaging healthy tooth structure, and highlights long-term preventive benefits such as preserved gum support and reduced tooth loss."
+    }
+  }
+}

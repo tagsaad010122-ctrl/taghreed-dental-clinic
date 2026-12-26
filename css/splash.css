@@ -1,0 +1,444 @@
+/* ==========================================================================
+   شاشة الافتتاح الاحترافية — عيادة د. تغريد سعد أبو حطب
+   ثلاث سمات متطابقة مع التطبيق:
+   أزرق طبي / وردي رملي + أخضر زيتي هادئ / زمردي داكن + عاجي + ذهبي
+   الحركات تعتمد على transform و opacity فقط لأداء 60fps، مع دعم تقليل الحركة
+   ========================================================================== */
+
+/* ---------- خط Cairo العربي (محلي بالكامل للعمل دون اتصال) ---------- */
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('../assets/fonts/cairo-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('../assets/fonts/cairo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+}
+
+/* ====================== السمة 1: الأزرق الطبي الرقمي ====================== */
+:root,
+html[data-theme="blue"] {
+  --sp-bg: radial-gradient(circle at 50% 40%, #0F3A6E 0%, #0A2E5C 60%, #061B38 100%);
+  --sp-primary: #1565C0;
+  --sp-glow: #29B6F6;
+  --sp-text: #E3F2FD;
+  --sp-title: #FFFFFF;
+  --sp-subtitle: #90CAF9;
+  --sp-muted: rgba(227, 242, 253, .58);
+  --sp-ring-1: #29B6F6;
+  --sp-ring-2: #1565C0;
+  --sp-ring-3: #0A2E5C;
+  --sp-tooth-1: #FFFFFF;
+  --sp-tooth-2: #90CAF9;
+  --sp-tooth-shine: #1565C0;
+  --sp-blob: rgba(41, 182, 246, .28);
+  --sp-halo: rgba(41, 182, 246, .26);
+  --sp-particle: #29B6F6;
+  --sp-track: rgba(41, 182, 246, .18);
+  --sp-divider: linear-gradient(90deg, transparent, #29B6F6, transparent);
+  --sp-chip: rgba(227, 242, 253, .12);
+  --sp-chip-border: rgba(41, 182, 246, .30);
+}
+
+/* ====================== السمة 2: وردي رملي + أخضر زيتي هادئ (Nia) ====================== */
+html[data-theme="rose_sand_olive"],
+html[data-theme="light"],
+html[data-theme="red"] {
+  --sp-bg: radial-gradient(circle at 50% 38%, #FBF6F2 0%, #F4EAE3 58%, #EFE3DB 100%);
+  --sp-primary: #7A4A3A;
+  --sp-glow: #C98F73;
+  --sp-text: #2B2320;
+  --sp-title: #7A4A3A;
+  --sp-subtitle: #5E3629;
+  --sp-muted: #74655E;
+  --sp-ring-1: #7A4A3A;
+  --sp-ring-2: #C98F73;
+  --sp-ring-3: #6F8A6A;
+  --sp-tooth-1: #FFFFFF;
+  --sp-tooth-2: #EFE3DB;
+  --sp-tooth-shine: #7A4A3A;
+  --sp-blob: rgba(201, 143, 115, .16);
+  --sp-halo: rgba(111, 138, 106, .18);
+  --sp-particle: #C98F73;
+  --sp-track: rgba(122, 74, 58, .14);
+  --sp-divider: linear-gradient(90deg, transparent, #7A4A3A, #6F8A6A, transparent);
+  --sp-chip: rgba(122, 74, 58, .07);
+  --sp-chip-border: rgba(122, 74, 58, .22);
+}
+
+/* ====================== السمة 3: زمردي داكن + عاجي + ذهبي (Noor) ====================== */
+html[data-theme="emerald_ivory_gold"],
+html[data-theme="blackgold"],
+html[data-theme="gold"] {
+  --sp-bg: radial-gradient(circle at 50% 40%, #16382F 0%, #0F2A24 58%, #0A1F1A 100%);
+  --sp-primary: #D4AF6A;
+  --sp-glow: #E5C688;
+  --sp-text: #F5EFE2;
+  --sp-title: #F7F1E3;
+  --sp-subtitle: #D4AF6A;
+  --sp-muted: rgba(245, 239, 226, .68);
+  --sp-ring-1: #D4AF6A;
+  --sp-ring-2: #E5C688;
+  --sp-ring-3: #3E6B5C;
+  --sp-tooth-1: #F7F1E3;
+  --sp-tooth-2: #D4AF6A;
+  --sp-tooth-shine: #0F2A24;
+  --sp-blob: rgba(62, 107, 92, .22);
+  --sp-halo: rgba(212, 175, 106, .20);
+  --sp-particle: #D4AF6A;
+  --sp-track: rgba(212, 175, 106, .18);
+  --sp-divider: linear-gradient(90deg, transparent, #D4AF6A, #F7F1E3, transparent);
+  --sp-chip: rgba(212, 175, 106, .12);
+  --sp-chip-border: rgba(212, 175, 106, .28);
+}
+
+/* ====================== الأساسيات ====================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+
+body {
+  font-family: 'Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  background: var(--bg, #0A2E5C);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--sp-text);
+  background: var(--sp-bg);
+  padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+  animation: fadeIn .4s ease both;
+  transition: opacity .4s ease, transform .4s ease, visibility .4s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* عند انتهاء العرض أو عند التخطي */
+.splash.splash-hidden {
+  opacity: 0;
+  transform: scale(1.025);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ====================== الخلفية والتوهجات ====================== */
+.splash-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--sp-blob);
+  backdrop-filter: blur(36px);
+  -webkit-backdrop-filter: blur(36px);
+  will-change: transform;
+  animation: floatBlob 8s ease-in-out infinite alternate;
+}
+.blob-a { width: min(52vmax, 440px); height: min(52vmax, 440px); top: -14%; right: -12%; }
+.blob-b { width: min(46vmax, 380px); height: min(46vmax, 380px); bottom: -16%; left: -10%; animation-delay: -4s; }
+
+.splash-particles { position: absolute; inset: 0; pointer-events: none; }
+.splash-particles span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--sp-particle);
+  opacity: 0;
+  box-shadow: 0 0 10px var(--sp-glow);
+  animation: floatParticle 5.5s ease-in-out var(--d) infinite alternate;
+}
+
+/* ====================== زر التخطي ====================== */
+.splash-skip {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  left: calc(18px + env(safe-area-inset-left));
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--sp-chip-border);
+  background: var(--sp-chip);
+  color: var(--sp-muted);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.splash-skip svg { transform: rotate(180deg); }
+.splash-skip:hover { color: var(--sp-title); border-color: var(--sp-glow); }
+.splash-skip:active { transform: scale(.95); }
+.splash-skip:focus-visible { outline: 2px solid var(--sp-glow); outline-offset: 3px; }
+
+/* ====================== المركز: الحلقة + السن + النصوص ====================== */
+.splash-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: min(100%, 560px);
+}
+
+.emblem-stage {
+  position: relative;
+  width: clamp(168px, 42vmin, 220px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-bottom: clamp(22px, 4vh, 34px);
+}
+
+/* هالة شعاعية ناعمة خلف الرمز */
+.halo {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sp-halo) 0%, transparent 68%);
+  filter: blur(14px);
+  opacity: 0;
+  animation: haloIn .9s ease .7s forwards, glowPulse 2.6s ease-in-out 1.4s infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* الحلقة الدائرية */
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.ring-stop-1 { stop-color: var(--sp-ring-1); }
+.ring-stop-2 { stop-color: var(--sp-ring-2); }
+.ring-stop-3 { stop-color: var(--sp-ring-3); }
+
+.ring-track {
+  stroke: var(--sp-track);
+  stroke-width: 1.5;
+}
+.ring-progress {
+  stroke-width: 3;
+  stroke-linecap: round;
+  /* محيط الدائرة: 2 × π × 96 ≈ 603.19 */
+  stroke-dasharray: 604;
+  stroke-dashoffset: 604;
+  filter: drop-shadow(0 0 6px var(--sp-glow));
+  animation: ringDraw .6s cubic-bezier(.22, 1, .36, 1) .4s forwards;
+}
+.ring-dot {
+  fill: var(--sp-glow);
+  opacity: 0;
+  filter: drop-shadow(0 0 5px var(--sp-glow));
+  animation: dotAppear .3s ease 1s forwards;
+}
+
+/* رمز السن الزجاجي */
+.tooth-wrap {
+  position: relative;
+  z-index: 1;
+  width: 56%;
+  height: 56%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(.7);
+  will-change: transform, opacity;
+  animation: toothPop .6s cubic-bezier(.2, 1.28, .36, 1) .8s forwards;
+}
+.tooth-icon { width: 100%; height: 100%; overflow: visible; }
+.tooth-stop-1 { stop-color: var(--sp-tooth-1); }
+.tooth-stop-2 { stop-color: var(--sp-tooth-2); }
+.tooth-shine { stroke: var(--sp-tooth-shine); fill: none; }
+
+/* اسم العيادة */
+.clinic-name {
+  margin: 0;
+  font-size: clamp(1.4rem, 5.2vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--sp-title);
+  letter-spacing: .06em;
+  opacity: 0;
+  transform: translateY(22px);
+  will-change: transform, opacity, letter-spacing;
+  animation: slideUp .6s cubic-bezier(.22, 1, .36, 1) 1.2s forwards;
+}
+
+/* التخصص */
+.specialty {
+  margin: 8px 0 0;
+  font-size: clamp(.86rem, 3.2vw, 1.04rem);
+  font-weight: 600;
+  color: var(--sp-subtitle);
+  opacity: 0;
+  animation: fadeIn .4s ease 1.6s forwards;
+}
+
+/* الخط الفاصل */
+.divider {
+  width: min(190px, 52vw);
+  height: 2px;
+  margin-top: clamp(18px, 3vh, 26px);
+  border-radius: 99px;
+  background: var(--sp-divider);
+  box-shadow: 0 0 12px var(--sp-glow);
+  transform: scaleX(0);
+  will-change: transform;
+  animation: lineExpand .4s cubic-bezier(.22, 1, .36, 1) 2s forwards;
+}
+
+/* ====================== مؤشر التحميل أسفل الشاشة ====================== */
+.splash-bottom {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 20px;
+}
+
+.loader {
+  display: inline-flex;
+  gap: 7px;
+  opacity: 0;
+  animation: fadeIn .4s ease 2.4s forwards;
+}
+.loader span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sp-glow);
+  box-shadow: 0 0 8px var(--sp-glow);
+  animation: dotPulse 1s ease-in-out infinite;
+}
+.loader span:nth-child(2) { animation-delay: .16s; }
+.loader span:nth-child(3) { animation-delay: .32s; }
+
+.progress-track {
+  width: min(150px, 42vw);
+  height: 3px;
+  border-radius: 99px;
+  background: var(--sp-track);
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeIn .4s ease 2.4s forwards;
+}
+.progress-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 99px;
+  background: var(--sp-glow);
+  box-shadow: 0 0 10px var(--sp-glow);
+  transform-origin: right center;
+  transform: scaleX(0);
+  animation: progressGrow 2.8s cubic-bezier(.3, .1, .2, 1) .4s forwards;
+}
+
+.disclaimer-mini {
+  margin: 2px 0 0;
+  max-width: 420px;
+  font-size: .68rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--sp-muted);
+  text-align: center;
+  opacity: 0;
+  animation: fadeIn .5s ease 2.6s forwards;
+}
+
+/* ====================== الحركات (Keyframes) ====================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes ringDraw {
+  from { stroke-dashoffset: 604; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes toothPop {
+  0%   { opacity: 0; transform: scale(.7); }
+  70%  { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(22px); letter-spacing: .06em; }
+  to   { opacity: 1; transform: translateY(0);    letter-spacing: -.01em; }
+}
+@keyframes lineExpand {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes dotPulse {
+  0%, 100% { opacity: .35; transform: scale(.8); }
+  50%      { opacity: 1;   transform: scale(1.25); }
+}
+@keyframes floatParticle {
+  0%   { opacity: .12; transform: translate3d(0, 0, 0) scale(.75); }
+  100% { opacity: .65; transform: translate3d(0, -18px, 0) scale(1.15); }
+}
+@keyframes floatBlob {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-18px, 16px, 0) scale(1.12); }
+}
+@keyframes haloIn {
+  from { opacity: 0; transform: scale(.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes glowPulse {
+  from { transform: scale(1); opacity: .85; }
+  to   { transform: scale(1.12); opacity: 1; }
+}
+@keyframes dotAppear { to { opacity: 1; } }
+@keyframes progressGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ====================== تقليل الحركة: عرض ثابت بلا حركات ====================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .splash, .splash-bg, .blob, .splash-particles span { animation: none !important; }
+  .blob { opacity: .6; }
+  .splash-particles span { opacity: .3; }
+  .ring-progress { stroke-dashoffset: 0 !important; }
+  .ring-dot, .halo, .tooth-wrap, .clinic-name, .specialty, .divider,
+  .loader, .progress-track, .disclaimer-mini { opacity: 1 !important; }
+  .tooth-wrap, .clinic-name, .divider, .progress-fill { transform: none !important; }
+  .clinic-name { letter-spacing: -.01em; }
+}
+
+/* ====================== الشاشات الصغيرة ====================== */
+@media (max-height: 620px) {
+  .emblem-stage { width: 148px; margin-bottom: 14px; }
+  .divider { margin-top: 12px; }
+  .splash-bottom { bottom: calc(12px + env(safe-area-inset-bottom)); gap: 6px; }
+}

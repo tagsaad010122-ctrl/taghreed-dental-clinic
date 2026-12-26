@@ -1,0 +1,50 @@
+{
+  "name": "عيادة د. تغريد سعد أبو حطب | التطبيق التوعوي",
+  "short_name": "عيادة د. تغريد",
+  "description": "مكتبة توعوية وتثقيفية في طب وجراحة الفم وتقويم الأسنان، مع معلومات العيادة ووسائل التواصل والحجز.",
+  "name_en": "Dr. Taghreed Saad Abu Hatab Dental Clinic | Educational App",
+  "short_name_en": "Dr. Taghreed Clinic",
+  "description_en": "An educational library on oral medicine, oral surgery and orthodontics, with clinic information, direct contact and appointment booking.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./splash.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0A2E5C",
+  "theme_color": "#1565C0",
+  "categories": ["health", "medical", "education"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

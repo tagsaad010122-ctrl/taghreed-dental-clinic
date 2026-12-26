@@ -1,0 +1,20 @@
+{
+  "intro": "نصائح يومية مبسّطة للوقاية من مشاكل الفم والأسنان",
+  "intro_en": "Simple daily tips to help prevent oral and dental problems",
+  "items": [
+    { "id": "t01", "tag": "تفريش",   "tag_en": "Brushing",  "text": "فرّش أسنانك مرتين يومياً بفرشاة ناعمة لمدة دقيقتين، ولا تضغط بقوة على اللثة.", "text_en": "Brush twice a day for two minutes with a soft brush, without pressing too hard on your gums." },
+    { "id": "t02", "tag": "خيط",     "tag_en": "Flossing",  "text": "استخدم خيط الأسنان أو الفرشاة بين الأسنان مرة يومياً لتنظيف الأماكن التي لا تصل إليها الفرشاة.", "text_en": "Use dental floss or an interdental brush once a day to clean areas your toothbrush cannot reach." },
+    { "id": "t03", "tag": "فلورايد", "tag_en": "Fluoride",  "text": "استخدم معجوناً يحتوي على الفلورايد، واتركه دقيقة قبل الشطف لتعزيز حماية المينا.", "text_en": "Use fluoride toothpaste and wait a minute before rinsing to strengthen enamel protection." },
+    { "id": "t04", "tag": "تغذية",   "tag_en": "Nutrition", "text": "قلّل تكرار تناول السكريات والمشروبات الحمضية، فالتكرار أضرّ من الكمية نفسها.", "text_en": "Reduce how often you have sugary foods and acidic drinks; frequency matters more than the amount." },
+    { "id": "t05", "tag": "شرب",     "tag_en": "Hydration", "text": "اشرب الماء بعد الوجبات لتخفيف الأحماض ومساعدة الفم على استعادة توازنه.", "text_en": "Drink water after meals to neutralize acids and help your mouth restore its balance." },
+    { "id": "t06", "tag": "فرشاة",   "tag_en": "Toothbrush", "text": "استبدل فرشاة الأسنان كل 3 أشهر أو فور تآكل شعيراتها، ولا تشاركها مع أي شخص.", "text_en": "Replace your toothbrush every 3 months or as soon as bristles fray, and never share it." },
+    { "id": "t07", "tag": "زيارة",   "tag_en": "Check-up",  "text": "احجز زيارة وقائية لطبيب الأسنان كل 6 أشهر لاكتشاف المشاكل مبكراً قبل تفاقمها.", "text_en": "Book a preventive dental check-up every 6 months to catch problems early before they worsen." },
+    { "id": "t08", "tag": "لثة",     "tag_en": "Gums",      "text": "نزيف اللثة عند التفريش علامة تحتاج تقييماً، ولا يعني ذلك التوقف عن التنظيف.", "text_en": "Bleeding gums when brushing is a sign that needs assessment — do not stop cleaning." },
+    { "id": "t09", "tag": "تقويم",   "tag_en": "Braces",    "text": "أثناء التقويم، نظّف حول الأقواس والأسلاك بعناية واستخدم أدوات التنظيف المخصصة.", "text_en": "During orthodontic treatment, clean carefully around brackets and wires using recommended tools." },
+    { "id": "t10", "tag": "أطفال",   "tag_en": "Children",  "text": "ابدأ تنظيف أسنان الطفل فور ظهور أول سن، واجعل الزيارة الأولى تجربة هادئة وممتعة.", "text_en": "Start cleaning your child's teeth as soon as the first tooth appears, and keep the first visit calm and positive." },
+    { "id": "t11", "tag": "حشوات",   "tag_en": "Fillings",  "text": "بعد الحشو، تجنّب المضغ القوي على الجهة المعالجة حتى تزول تماماً حالة التخدير.", "text_en": "After a filling, avoid heavy chewing on the treated side until the anesthesia has fully worn off." },
+    { "id": "t12", "tag": "أطقم",    "tag_en": "Dentures",  "text": "نظّف الأطقم يومياً بماء فاتر وفرشاة مخصصة، وانزعها ليلاً وفق إرشادات الطبيب.", "text_en": "Clean dentures daily with lukewarm water and a dedicated brush, and remove them at night as directed by your dentist." },
+    { "id": "t13", "tag": "عادة",    "tag_en": "Habits",    "text": "لا تنام وأنت تتناول وجبة أو مشروب سكري؛ فترى اللعاب تقلّ أثناء النوم.", "text_en": "Do not fall asleep while eating or drinking something sugary; saliva flow decreases during sleep." },
+    { "id": "t14", "tag": "وقاية",   "tag_en": "Protection", "text": "استخدم غطاءً واقياً للأسنان عند ممارسة الرياضات التي قد تعرّض الفم للإصابة.", "text_en": "Wear a mouthguard when playing sports that could injure your mouth." }
+  ]
+}

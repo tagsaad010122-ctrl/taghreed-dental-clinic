@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="شاشة بدء تطبيق عيادة د. تغريد سعد أبو حطب — أخصائي طب وجراحة الفم وتقويم الأسنان">
+  <meta name="theme-color" content="#1565C0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>عيادة د. تغريد سعد أبو حطب</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/icons/icon-192.png">
+  <!-- خط Cairo محلي: يعمل دون اتصال وبدون أي اعتماد على خدمات خارجية -->
+  <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/splash.css">
+
+  <!-- تطبيق السمة قبل أول رسم لتفادي أي وميض لوني (Flash of Wrong Theme) -->
+  <script>
+    (function () {
+      var valid = { blue: 1, rose_sand_olive: 1, emerald_ivory_gold: 1 };
+      var alias = {
+        light: 'rose_sand_olive', red: 'rose_sand_olive',
+        blackgold: 'emerald_ivory_gold', gold: 'emerald_ivory_gold'
+      };
+      var colors = { blue: '#1565C0', rose_sand_olive: '#7A4A3A', emerald_ivory_gold: '#D4AF6A' };
+      var saved = '';
+      try {
+        saved = localStorage.getItem('clinic_theme') || localStorage.getItem('taghrid_clinic_theme') || '';
+      } catch (e) {}
+      var id = alias[saved] || saved;
+      if (!valid[id]) id = 'blue';
+      document.documentElement.setAttribute('data-theme', id);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', colors[id]);
+      var lang = 'ar';
+      try { if (localStorage.getItem('clinic_lang') === 'en') lang = 'en'; } catch (e) {}
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+    })();
+  </script>
+</head>
+<body>
+  <!-- ==================== الشاشة الافتتاحية الكاملة ==================== -->
+  <div id="splash" class="splash" role="dialog" aria-modal="true" aria-label="شاشة بدء تطبيق عيادة د. تغريد سعد أبو حطب" data-i18n-aria-label="ui.splashAria">
+
+    <!-- الخلفية المتدرجة + توهجان ناعمان (backdrop blur على التوهجات فقط) -->
+    <div class="splash-bg" aria-hidden="true">
+      <span class="blob blob-a"></span>
+      <span class="blob blob-b"></span>
+    </div>
+
+    <!-- جسيمات عائمة خفيفة (GPU: transform + opacity فقط) -->
+    <div class="splash-particles" aria-hidden="true">
+      <span style="--x:12%; --y:22%; --d:0s;   --s:4px"></span>
+      <span style="--x:84%; --y:18%; --d:-1.4s;--s:3px"></span>
+      <span style="--x:24%; --y:74%; --d:-2.6s;--s:3px"></span>
+      <span style="--x:76%; --y:68%; --d:-0.8s;--s:5px"></span>
+      <span style="--x:8%;  --y:52%; --d:-3.3s;--s:3px"></span>
+      <span style="--x:91%; --y:46%; --d:-2.0s;--s:4px"></span>
+      <span style="--x:42%; --y:12%; --d:-4.1s;--s:3px"></span>
+      <span style="--x:58%; --y:88%; --d:-1.9s;--s:4px"></span>
+    </div>
+
+    <!-- زر التخطي (النقر في أي مكان يخطّي أيضاً) -->
+    <button id="splashSkip" class="splash-skip" type="button" aria-label="تخطي الشاشة الافتتاحية" data-i18n-aria-label="ui.splashSkipAria">
+      <span data-i18n="ui.skipSplash">تخطي</span>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5m0 0l6-6m-6 6l6 6"/>
+      </svg>
+    </button>
+
+    <!-- المركز: الحلقة المضيئة + رمز السن + اسم العيادة -->
+    <div class="splash-center">
+      <div class="emblem-stage">
+        <div class="halo" aria-hidden="true"></div>
+
+        <!-- الحلقة الدائرية التي ترسم نفسها (stroke-dashoffset) -->
+        <svg class="ring" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+              <stop class="ring-stop-1" offset="0%"/>
+              <stop class="ring-stop-2" offset="55%"/>
+              <stop class="ring-stop-3" offset="100%"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="110" cy="110" r="96"/>
+          <circle class="ring-progress" cx="110" cy="110" r="96" stroke="url(#ringGrad)"/>
+          <circle class="ring-dot" cx="110" cy="14" r="3.5"/>
+        </svg>
+
+        <!-- رمز السن الهندسي البسيط بتوهج ناعم -->
+        <div class="tooth-wrap">
+          <svg class="tooth-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="toothGrad" x1="10" y1="10" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+                <stop class="tooth-stop-1" offset="0%"/>
+                <stop class="tooth-stop-2" offset="100%"/>
+              </linearGradient>
+              <filter id="toothGlow" x="-35%" y="-35%" width="170%" height="170%">
+                <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path filter="url(#toothGlow)" fill="url(#toothGrad)"
+                  d="M32 14.5c-5.8-3.8-14.6-4.8-19.6 1.2-5.2 6.2-3.7 16.8-1.6 25.6 1.8 7.5 3.4 18 7.4 18 3.7 0 4.7-9 7.2-14.6 1.5-3.4 4.3-3.4 6.6 0 2.5 5.6 3.5 14.6 7.2 14.6 4 0 5.6-10.5 7.4-18 2.1-8.8 3.6-19.4-1.6-25.6-5-6-13.8-5-19.6-1.2z"/>
+            <!-- لمعة خفيفة لإحساس زجاجي -->
+            <path class="tooth-shine" d="M17 20.5c1.8-3.2 5.6-4.2 8.8-3.1" stroke-linecap="round" stroke-width="2.4"/>
+            <path class="tooth-shine" d="M32 17.5v11" stroke-linecap="round" stroke-width="2" opacity=".45"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="clinic-name" data-i18n="clinic.name">عيادة د. تغريد سعد أبو حطب</h1>
+      <p class="specialty" data-i18n="clinic.specialty">أخصائي طب وجراحة الفم وتقويم الأسنان</p>
+      <div class="divider" aria-hidden="true"></div>
+    </div>
+
+    <!-- مؤشر التحميل أسفل الشاشة -->
+    <div class="splash-bottom">
+      <div class="loader" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="progress-track" aria-hidden="true"><span class="progress-fill"></span></div>
+      <p class="disclaimer-mini" data-i18n="disclaimer.mini">محتوى توعوي من العيادة ولا تغني عن استشارة طبيب الأسنان المختص</p>
+    </div>
+  </div>
+
+  <script src="js/splash.js"></script>
+</body>
+</html>

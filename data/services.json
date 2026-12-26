@@ -1,0 +1,18 @@
+{
+  "priceNote": "الأسعار تقديرية وتختلف حسب الحالة، والسعر النهائي يُحدّد بعد الفحص في العيادة.",
+  "priceNote_en": "Prices are indicative and vary by case; the final price is determined after examination at the clinic.",
+  "note": "تُقدّم الخدمة بعد تقييم الحالة؛ لا تُعتبر القائمة بديلاً عن الاستشارة المباشرة.",
+  "note_en": "Each service is provided after assessing your condition; this list is not a substitute for a direct consultation.",
+  "items": [
+    { "id": "s1",  "icon": "shield",   "name": "الفحص والوقاية",        "name_en": "Examination & Prevention",   "desc": "فحص شامل للأسنان واللثة وخطة وقاية مخصصة",           "desc_en": "Complete dental and gum exam with a personalized prevention plan", "price": "" },
+    { "id": "s2",  "icon": "brush",    "name": "تنظيف الأسنان",         "name_en": "Dental Cleaning",            "desc": "إزالة الجير والبلاك وتلميع الأسنان",                 "desc_en": "Removal of tartar and plaque, plus polishing",                   "price": "" },
+    { "id": "s3",  "icon": "tool",     "name": "الحشوات التجميلية",     "name_en": "Cosmetic Fillings",          "desc": "ترميم التسوس بمواد مناسبة لكل حالة",                 "desc_en": "Restoring decay with materials suited to each case",             "price": "" },
+    { "id": "s4",  "icon": "shield",   "name": "علاج الجذور",           "name_en": "Root Canal Treatment",       "desc": "علاج التهاب اللب والحفاظ على السن",                   "desc_en": "Treating pulp inflammation and preserving the tooth",           "price": "" },
+    { "id": "s5",  "icon": "braces",   "name": "تقويم الأسنان",         "name_en": "Orthodontics",               "desc": "تقييم وتخطيط التقويم ومتابعة الجلسات",               "desc_en": "Assessment, treatment planning, and follow-up visits",          "price": "" },
+    { "id": "s6",  "icon": "tool",     "name": "زراعة الأسنان",         "name_en": "Dental Implants",            "desc": "تقييم إمكانية الزراعة وخطة التعويض",                 "desc_en": "Implant feasibility assessment and restoration plan",           "price": "" },
+    { "id": "s7",  "icon": "sparkle",  "name": "تبييض وتجميل الأسنان",  "name_en": "Whitening & Smile Care",     "desc": "تحسين لون وشكل الابتسامة بعد الفحص",                "desc_en": "Improving the shade and appearance of your smile after exam",   "price": "" },
+    { "id": "s8",  "icon": "child",    "name": "أسنان الأطفال",         "name_en": "Children's Dentistry",       "desc": "وقاية ومتابعة نمو أسنان الأطفال",                    "desc_en": "Prevention and monitoring of children's tooth development",     "price": "" },
+    { "id": "s9",  "icon": "alert",    "name": "علاج الطوارئ",          "name_en": "Emergency Care",             "desc": "ألم حاد، كسر، أو تورّم — يُرجى الاتصال بالعيادة",   "desc_en": "Severe pain, fracture, or swelling — please call the clinic",   "price": "" },
+    { "id": "s10", "icon": "bookOpen", "name": "أطقم وأسنان صناعية",    "name_en": "Dentures & Prostheses",      "desc": "العناية بالأطقم واستكمال الأسنان المفقودة",         "desc_en": "Denture care and replacement of missing teeth",                 "price": "" }
+  ]
+}
