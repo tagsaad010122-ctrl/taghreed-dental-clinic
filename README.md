@@ -7,7 +7,7 @@
 ## هيكل المشروع
 
 ```
-├── index.html            # الرئيسية (بطاقة العيادة، الحالة الحية، الطوارئ، التواصل)
+├── index.html            # الرئيسية (بطاقة العيادة، الحالة الحية، الطوارئ، التواصل، معرض الصور #gallery)
 ├── splash.html           # الشاشة الافتتاحية المتحركة (3.2 ثانية، تخطي باللمس، ?skip=1)
 ├── library.html          # المكتبة التثقيفية (بحث، تصنيف، مفضلة)
 ├── topic.html            # تفاصيل الموضوع (شرائح + PDF + تحكم بحجم الخط)
@@ -29,6 +29,7 @@
 ├── css/style.css         # التصميم المتجاوب ومكوّنات الأقسام
 ├── css/splash.css        # تصميم وحركات الشاشة الافتتاحية
 ├── css/controls.css      # شريط التحكم الزجاجي الموحد (اللغة + السمة)
+├── css/gallery.css       # تصميم قسم المعرض والعارض الداكن (متغيرات السمات فقط)
 ├── js/i18n.js            # القواميس المحمّلة مسبقاً، t()، وحدث languageChanged
 ├── data/i18n/ar.json     # القاموس العربي (الواجهة + البيانات الوصفية)
 ├── data/i18n/en.json     # القاموس الإنجليزي
@@ -38,6 +39,7 @@
 ├── js/splash.js          # منطق الشاشة الافتتاحية
 ├── js/status.js          # حالة مفتوح/مغلق حسب توقيت القاهرة
 ├── js/feedback.js        # نماذج الرأي والتقييم
+├── js/gallery.js         # معرض الصور: التحميل، التصفية، العارض، لوحة المفاتيح، اللمس RTL/LTR
 ├── js/app.js             # منطق جميع الأقسام والتخزين المحلي
 ├── data/topics.json      # 58 موضوعاً + 682 شريحة + 57 ملف PDF
 ├── data/topics.js        # نسخة احتياطية لفتح الصفحات مباشرة من الحاسوب
@@ -46,14 +48,15 @@
 ├── data/tips.json        # النصائح اليومية
 ├── data/changelog.json   # سجل الإصدارات
 ├── data/before-after.json# حالات قبل/بعد (فارغ حتى إضافة صور معتمدة)
-└── assets/               # الخط المحلي، الأيقونات، الشرائح، ملفات PDF
+├── data/gallery.json     # عناصر معرض الصور (8 عناصر توضيحية حالياً)
+└── assets/               # الخط المحلي، الأيقونات، الشرائح، ملفات PDF، صور المعرض (assets/gallery/)
 ```
 
 ## المزايا والأقسام (18 قسماً)
 
 | # | القسم | الوصف |
 |---|-------|-------|
-| 1 | الرئيسية | هوية العيادة + مؤشر «مفتوح الآن» + 3 أزرار تواصل + شريط ساعات العمل + شريط طوارئ + إخلاء المسؤولية |
+| 1 | الرئيسية | هوية العيادة + مؤشر «مفتوح الآن» + 3 أزرار تواصل + شريط ساعات العمل + شريط طوارئ + **معرض الصور (#gallery)** + إخلاء المسؤولية |
 | 2 | طوارئ الأسنان | اتصال مباشر + واتساب + قائمة تقييم سريع + إسعافات أولية توعوية |
 | 3 | المكتبة التثقيفية | 58 موضوعاً، بحث فوري، 7 تصنيفات، مفضلة، تفاصيل مع شرائح وPDF ومشاركة وتحكم بحجم الخط |
 | 4 | احجز موعدك | نموذج يفتح واتساب برسالة منسّقة؛ التأكيد عبر واتساب |
@@ -81,6 +84,20 @@
 
 شاشة الافتتاحية (`splash.html` / `css/splash.css` / `js/splash.js`) تعكس السمة واللغة المختارتين قبل أول رسم، و`manifest.json` يحتفظ بـ `theme_color: #0A2E5C` المتوافق مع السمة الافتراضية مع حقول `*_en` للنسخة الإنجليزية.
 
+### معرض الصور في الرئيسية (`#gallery`)
+- يظهر قسم «معرض الصور» في الصفحة الرئيسية بين «تصفّح حسب الموضوع» و«خدمات سريعة»، ويُدار بالكامل عبر `data/gallery.json` (المخطط: `items[]` بالحقول `id, image, full, title_ar, title_en, desc_ar, desc_en, category, placeholder?, date?`) ويمكن الوصول إليه من رابط «المعرض» في قائمة «المزيد» في جميع الصفحات.
+- الشبكة متجاوبة: عمودان على الهاتف، 3 على الجهاز اللوحي (≥640px)، 4 على سطح المكتب (≥1024px)، بنسبة 4:3 وزوايا 16px وظل ناعم وارتفاع خفيف مع تكبير `scale(1.03)` عند المرور، مع `loading="lazy"` و`decoding="async"` لكل صورة مصغّرة وبدون إزاحة تخطيط.
+- التصنيفات: `all` / `clinic` / `before_after` / `team` / `equipment` مع عدّاد لكل تصنيف وحالة فارغة، والألوان كلها من متغيرات السمات الثلاث (زر الإغلاق في العارض بلون `var(--accent)`).
+- العارض (Lightbox): خلفية `rgba(0, 0, 0, .85)` ونصوص فاتحة، أسهم معكوسة تلقائياً حسب اتجاه اللغة، دعم `Esc` والأسهم و`Home/End`، السحب باللمس، النقر على الخلفية للإغلاق، حبس التركيز وإعادته، وتحديث النصوص فوراً عند تبديل اللغة. **الصور الكاملة (`full`) لا تُطلب إلا عند فتح العارض** ثم تُخزَّن بـ cache-first.
+- **الصور الحالية توضيحية مؤقتة** (`"placeholder": true`) وتظهر عليها شارة «توضيحي» وملاحظة أسفل الشبكة؛ ولا تُنسب أي حالة لمريض حقيقي.
+
+**استبدال الصور التوضيحية بصور حقيقية:**
+1. ضع الصورة المصغّرة الجديدة بصيغة WebP بعرض 300–400px وجودة 70–80% مكان `assets/gallery/thumb-XX.webp` (نسبة 4:3 مفضّلة، والمقاس الحالي 400×300).
+2. ضع الصورة الكاملة بصيغة WebP بعرض أقصى 1200px مكان `assets/gallery/full-XX.webp` (المقاس الحالي 1200×900) بنفس رقم العنصر.
+3. عدّل `data/gallery.json`: حدّث `title_ar` و`title_en` و`desc_ar` و`desc_en` و`category`، واحذف `"placeholder": true` من العنصر بعد استبداله (تُزال شارة «توضيحي» والملاحظة تلقائياً عندما تصبح كل العناصر حقيقية).
+4. لإضافة صورة جديدة: أضف ملفي `thumb-XX.webp` و`full-XX.webp` في `assets/gallery/` وعنصراً جديداً في `data/gallery.json`، ثم أضف الصورة المصغّرة إلى `APP_SHELL` في `sw.js` وارفع `CACHE_NAME` (من `v8` إلى `v9`).
+5. لا تنشر صور «قبل/بعد» أو صور الفريق أو الطبيبة إلا بعد الحصول على موافقة خطية، وتأكد من عدم ظهور بيانات مرضى في الصور.
+
 ### اللغة والاتجاه (AR / EN)
 المفتاح `clinic_lang` في `localStorage` (الافتراضي `ar`)، ويُطبَّق قبل أول رسم في جميع الصفحات. شريط التحكم الزجاجي الموحد في الترويسة يضم `AR | EN` ونقاط السمات الثلاث مع قرص دوران 180°، ويبدّل اللغة **فوراً دون إعادة تحميل** عبر القواميس المحمّلة مسبقاً في `js/i18n.js` وحدث `languageChanged`؛ عند غياب ترجمة إنجليزية يظهر النص العربي الأصلي مع وسم `AR` صغير. تُترجم الواجهة والأسئلة الشائعة والخدمات والنصائح وسجل التحديثات و58 موضوعاً، مع إبقاء رقم الهاتف والروابط والأرقام دون ترجمة.
 
@@ -100,7 +117,7 @@
 
 ## الأداء والعمل دون اتصال
 - مجموع ملفات JS غير المضغوطة ≈ 97KB، وبعد ضغط Cloudflare (Brotli/gzip) ≈ **28KB** فقط — أقل من حد 80KB.
-- جميع الصفحات وملفات JSON (بما فيها القواميس) والخط والسمات مُخزّنة مسبقاً في `sw.js` (`taghrid-dental-v7`)، وزر «تحميل المادة كاملة» يحفظ الشرائح وملفات PDF (≈100 ميجابايت) للعمل الكامل دون إنترنت.
+- جميع الصفحات وملفات JSON (بما فيها القواميس و`data/gallery.json`) والخط والسمات وصور المعرض المصغّرة الثماني مُخزّنة مسبقاً في `sw.js` (`taghrid-dental-v8` — 55 عنصراً)، وزر «تحميل المادة كاملة» يحفظ الشرائح وملفات PDF والصور الكاملة للمعرض (≈100 ميجابايت) للعمل الكامل دون إنترنت. الصور الكاملة للمعرض لا تُحمَّل إلا عند فتح العارض (أو عند طلب التحميل الكامل) وتُخزَّن بـ cache-first.
 - عند تعديل ملفات CSS/JS، ارفع `CACHE_NAME` في `sw.js` و`js/app.js` إلى إصدار أعلى لتحديث ذاكرة التخزين لدى المستخدمين.
 
 ## النشر على Cloudflare Pages
@@ -135,7 +152,8 @@ Oral Medicine, Oral Surgery & Orthodontics Specialist · Next to Al-Sabaa Mosque
 - **18 sections:** Home, Dental Emergency, Educational Library (58 topics / 682 slides / 57 PDFs), Booking via WhatsApp, My Care Card, Visit Checklist, FAQ, Before & After, Daily Tips, Services, Feedback, About the Doctor, What's New, Privacy Policy, Rate the App, Share, Care Reminders, and optional privacy-friendly analytics.
 - **Bilingual AR/EN:** instant switch via `clinic_lang` with no page reload, RTL/LTR layout, preloaded dictionaries, localized UI and content, Arabic originals retained with an `AR` fallback badge when a translation is missing. Phone numbers, URLs and figures stay untranslated.
 - **Three exact themes:** `blue` (default), `rose_sand_olive`, `emerald_ivory_gold`, stored in `clinic_theme`; legacy aliases migrate automatically.
-- **Offline & privacy:** installable service worker (`taghrid-dental-v7`), local-only `localStorage`, no cookies, no tracking, no backend.
+- **Home photo gallery (`#gallery`):** responsive 2/3/4-column grid, category filters (`all`, `clinic`, `before_after`, `team`, `equipment`), empty state, and an accessible RTL/LTR lightbox (keyboard, swipe, focus trap, `var(--accent)` close button). Thumbnails are precached; full images load only when the lightbox opens. Images are currently clearly marked illustrative placeholders defined in `data/gallery.json` — see the Arabic section above for replacement steps.
+- **Offline & privacy:** installable service worker (`taghrid-dental-v8`, 55 precached shell entries), local-only `localStorage`, no cookies, no tracking, no backend.
 - **Brand kit:** SVG-first identity assets and usage guide in [`brand/README-Brand.md`](brand/README-Brand.md).
 - **Hosting:** free Cloudflare Pages Direct Upload (root as output directory, no build command).
 

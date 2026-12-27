@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "clinic-01",
+      "image": "assets/gallery/thumb-01.webp",
+      "full": "assets/gallery/full-01.webp",
+      "title_ar": "مدخل العيادة",
+      "title_en": "Clinic Entrance",
+      "desc_ar": "لقطة توضيحية لمدخل العيادة — صورة مؤقتة بانتظار استبدالها بصورة حقيقية.",
+      "desc_en": "Illustrative view of the clinic entrance — a temporary image to be replaced with a real photo.",
+      "category": "clinic",
+      "placeholder": true
+    },
+    {
+      "id": "clinic-02",
+      "image": "assets/gallery/thumb-02.webp",
+      "full": "assets/gallery/full-02.webp",
+      "title_ar": "غرفة الانتظار",
+      "title_en": "Waiting Area",
+      "desc_ar": "لقطة توضيحية لغرفة الانتظار — صورة مؤقتة بانتظار استبدالها بصورة حقيقية.",
+      "desc_en": "Illustrative view of the waiting area — a temporary image to be replaced with a real photo.",
+      "category": "clinic",
+      "placeholder": true
+    },
+    {
+      "id": "before-after-01",
+      "image": "assets/gallery/thumb-03.webp",
+      "full": "assets/gallery/full-03.webp",
+      "title_ar": "محاذاة الأسنان بالتقويم",
+      "title_en": "Orthodontic Alignment",
+      "desc_ar": "رسم توضيحي لفكرة محاذاة الأسنان بالتقويم — ليس حالة مريض حقيقية.",
+      "desc_en": "Illustrative diagram of orthodontic alignment — not a real patient case.",
+      "category": "before_after",
+      "placeholder": true
+    },
+    {
+      "id": "before-after-02",
+      "image": "assets/gallery/thumb-04.webp",
+      "full": "assets/gallery/full-04.webp",
+      "title_ar": "تناسق الابتسامة",
+      "title_en": "Smile Harmony",
+      "desc_ar": "رسم توضيحي لفكرة تناسق الابتسامة — ليس حالة مريض حقيقية.",
+      "desc_en": "Illustrative diagram of smile harmony — not a real patient case.",
+      "category": "before_after",
+      "placeholder": true
+    },
+    {
+      "id": "team-01",
+      "image": "assets/gallery/thumb-05.webp",
+      "full": "assets/gallery/full-05.webp",
+      "title_ar": "فريق العيادة",
+      "title_en": "Clinic Team",
+      "desc_ar": "رسم توضيحي لفريق العيادة — صورة مؤقتة بانتظار استبدالها بصورة حقيقية بموافقة الفريق.",
+      "desc_en": "Illustrative drawing of the clinic team — a temporary image to be replaced with a real photo, with the team's consent.",
+      "category": "team",
+      "placeholder": true
+    },
+    {
+      "id": "equipment-01",
+      "image": "assets/gallery/thumb-06.webp",
+      "full": "assets/gallery/full-06.webp",
+      "title_ar": "كرسي العلاج ووحدة الأسنان",
+      "title_en": "Treatment Chair & Dental Unit",
+      "desc_ar": "لقطة توضيحية لكرسي العلاج ووحدة الأسنان — صورة مؤقتة بانتظار استبدالها بصورة حقيقية.",
+      "desc_en": "Illustrative view of the treatment chair and dental unit — a temporary image to be replaced with a real photo.",
+      "category": "equipment",
+      "placeholder": true
+    },
+    {
+      "id": "equipment-02",
+      "image": "assets/gallery/thumb-07.webp",
+      "full": "assets/gallery/full-07.webp",
+      "title_ar": "جهاز الأشعة الرقمية",
+      "title_en": "Digital X-ray Unit",
+      "desc_ar": "لقطة توضيحية لجهاز الأشعة الرقمية — صورة مؤقتة بانتظار استبدالها بصورة حقيقية.",
+      "desc_en": "Illustrative view of the digital X-ray unit — a temporary image to be replaced with a real photo.",
+      "category": "equipment",
+      "placeholder": true
+    },
+    {
+      "id": "equipment-03",
+      "image": "assets/gallery/thumb-08.webp",
+      "full": "assets/gallery/full-08.webp",
+      "title_ar": "جهاز تعقيم الأدوات",
+      "title_en": "Instrument Sterilizer",
+      "desc_ar": "لقطة توضيحية لجهاز تعقيم الأدوات — صورة مؤقتة بانتظار استبدالها بصورة حقيقية.",
+      "desc_en": "Illustrative view of the instrument sterilizer — a temporary image to be replaced with a real photo.",
+      "category": "equipment",
+      "placeholder": true
+    }
+  ]
+}

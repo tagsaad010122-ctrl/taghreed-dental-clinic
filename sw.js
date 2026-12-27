@@ -3,9 +3,10 @@
  * الصفحات HTML: الشبكة أولاً مع نسخة احتياطية | الأصول الثابتة: الذاكرة أولاً (Cache-first)
  * عند تعديل أي ملف ثابت، ارفع CACHE_NAME لتُحدَّث النسخة لدى المستخدمين.
  */
-const CACHE_NAME = 'taghrid-dental-v7';
+const CACHE_NAME = 'taghrid-dental-v8';
 
-// قائمة التحميل المسبق الكاملة
+// قائمة التحميل المسبق الكاملة (55 عنصراً) — الصور الكاملة للمعرض (full-*.webp) غير مشمولة:
+// تُطلب فقط عند فتح العارض ثم تُخزَّن بـ cache-first، أو عند ضغط المستخدم زر «تحميل المادة كاملة».
 const APP_SHELL = [
   './',
   'index.html', 'splash.html', 'library.html', 'topic.html', 'booking.html',
@@ -13,11 +14,13 @@ const APP_SHELL = [
   'before-after.html', 'tips.html', 'services.html', 'feedback.html',
   'about.html', 'whats-new.html', 'privacy.html',
   'manifest.json',
-  'css/style.css', 'css/themes.css', 'css/splash.css', 'css/controls.css',
-  'js/app.js', 'js/themes.js', 'js/splash.js', 'js/status.js', 'js/feedback.js', 'js/i18n.js',
+  'css/style.css', 'css/themes.css', 'css/splash.css', 'css/controls.css', 'css/gallery.css',
+  'js/app.js', 'js/themes.js', 'js/splash.js', 'js/status.js', 'js/feedback.js', 'js/i18n.js', 'js/gallery.js',
   'data/i18n/ar.json', 'data/i18n/en.json', 'data/i18n/topics-en.json',
   'data/topics.json', 'data/topics.js', 'data/faq.json', 'data/services.json',
-  'data/tips.json', 'data/changelog.json', 'data/before-after.json',
+  'data/tips.json', 'data/changelog.json', 'data/before-after.json', 'data/gallery.json',
+  'assets/gallery/thumb-01.webp', 'assets/gallery/thumb-02.webp', 'assets/gallery/thumb-03.webp', 'assets/gallery/thumb-04.webp',
+  'assets/gallery/thumb-05.webp', 'assets/gallery/thumb-06.webp', 'assets/gallery/thumb-07.webp', 'assets/gallery/thumb-08.webp',
   'assets/fonts/cairo-arabic.woff2', 'assets/fonts/cairo-latin.woff2',
   'assets/icons/icon.svg', 'assets/icons/icon-192.png',
   'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png'

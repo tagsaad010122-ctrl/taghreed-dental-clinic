@@ -39,6 +39,7 @@ html[data-theme="blue"] {
   --primary-light: #29B6F6;
   --primary-dark: #0D47A1;
   --secondary: #29B6F6;
+  --accent: #29B6F6;
 
   --bg: #0A2E5C;
   --bg-image:
@@ -178,7 +179,7 @@ html[data-theme="gold"] {
   --card-ivory: #F7F1E3;
   --primary: #D4AF6A;
   --primary-hover: #E5C688;
-  --accent: #3E6B5C;
+  --accent: #F7F1E3;
   --accent-soft: #7FA695;
   --text: #F5EFE2;
   --text-on-ivory: #1E2B26;

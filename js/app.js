@@ -41,7 +41,7 @@
   };
 
   var APP_VERSION = '2.0.0';
-  var CACHE_NAME = 'taghrid-dental-v7';
+  var CACHE_NAME = 'taghrid-dental-v8';
   var KEYS = {
     theme: 'clinic_theme',
     favorites: 'clinic_favorites',
@@ -407,6 +407,12 @@
           '<span class="cat-count">' + (catCount[c.id] || 0) + ' ' + escapeHtml(t('home.topicCount')) + '</span></a>';
       }).join('') + '</div>' +
 
+      '<section id="gallery" class="gallery-section" aria-labelledby="galleryTitle" tabindex="-1">' +
+        '<h2 class="section-title" id="galleryTitle">' + escapeHtml(t('gallery.title')) +
+          ' <span class="section-sub">' + escapeHtml(t('gallery.subtitle')) + '</span></h2>' +
+        '<div id="galleryRoot" class="gallery-root"></div>' +
+      '</section>' +
+
       '<h2 class="section-title">' + escapeHtml(t('home.quickTitle')) + '</h2>' +
       '<div class="quick-grid">' +
         quickCard('booking.html', 'calendar', t('home.quickBook'), t('home.quickBookSub')) +
@@ -418,6 +424,7 @@
       '<div style="text-align:center;margin-top:22px"><a class="btn btn-primary" href="library.html">' +
         icon('book', 19) + ' ' + escapeHtml(t('home.fullLibrary')) + '</a></div>' +
       offlineCardHtml() + disclaimerHtml() + '</div>';
+    if (window.ClinicGallery) window.ClinicGallery.mount(document.getElementById('galleryRoot'));
   }
   function quickCard(href, ic, title, sub) {
     return '<a class="card quick-card" href="' + href + '"><span class="quick-icon">' + icon(ic, 22) +
@@ -1089,11 +1096,11 @@
     if (btn) btn.disabled = true;
     if (wrap) wrap.hidden = false;
 
-    var urls = ['./', 'manifest.json', 'css/style.css', 'css/themes.css', 'css/splash.css', 'css/controls.css',
-      'js/app.js', 'js/themes.js', 'js/splash.js', 'js/status.js', 'js/feedback.js', 'js/i18n.js',
+    var urls = ['./', 'manifest.json', 'css/style.css', 'css/themes.css', 'css/splash.css', 'css/controls.css', 'css/gallery.css',
+      'js/app.js', 'js/themes.js', 'js/splash.js', 'js/status.js', 'js/feedback.js', 'js/i18n.js', 'js/gallery.js',
       'data/i18n/ar.json', 'data/i18n/en.json', 'data/i18n/topics-en.json',
       'data/topics.json', 'data/topics.js', 'data/faq.json', 'data/services.json',
-      'data/tips.json', 'data/changelog.json', 'data/before-after.json',
+      'data/tips.json', 'data/changelog.json', 'data/before-after.json', 'data/gallery.json',
       'assets/fonts/cairo-arabic.woff2', 'assets/fonts/cairo-latin.woff2',
       'assets/icons/icon.svg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
       'assets/icons/icon-maskable-512.png'].concat(PAGES_LIST);
@@ -1101,6 +1108,15 @@
       (x.slides || []).forEach(function (s) { urls.push(s); });
       if (x.pdf) urls.push(x.pdf);
     });
+    // معرض الصور: المصغّرات تُخزَّن ضمن «تحميل المادة كاملة»، أما الصور الكاملة فتُطلب عند فتح العارض فقط
+    // (أو هنا عند الضغط الصريح على زر التحميل الكامل للعمل دون اتصال لاحقاً).
+    if (window.ClinicGallery && window.ClinicGallery.load) {
+      try { await window.ClinicGallery.load(); } catch (e) {}
+      window.ClinicGallery.getItems().forEach(function (it) {
+        if (it.image) urls.push(it.image);
+        if (it.full) urls.push(it.full);
+      });
+    }
 
     var done = 0, errors = 0;
     var cache = await caches.open(CACHE_NAME);
@@ -1206,6 +1222,7 @@
 
     applyFontSize(state.fontSize);
     var jobs = [];
+    if (page === 'home' && window.ClinicGallery) jobs.push(window.ClinicGallery.load());
     if (page === 'home' || page === 'library' || page === 'topic') jobs.push(loadTopics());
     if (page === 'booking' || page === 'services') jobs.push(loadNamed('services', 'data/services.json', FALLBACK.services));
     if (page === 'faq') jobs.push(loadNamed('faq', 'data/faq.json', FALLBACK.faq));
