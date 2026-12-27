@@ -3,9 +3,9 @@
  * الصفحات HTML: الشبكة أولاً مع نسخة احتياطية | الأصول الثابتة: الذاكرة أولاً (Cache-first)
  * عند تعديل أي ملف ثابت، ارفع CACHE_NAME لتُحدَّث النسخة لدى المستخدمين.
  */
-const CACHE_NAME = 'taghrid-dental-v8';
+const CACHE_NAME = 'taghrid-dental-v9';
 
-// قائمة التحميل المسبق الكاملة (55 عنصراً) — الصور الكاملة للمعرض (full-*.webp) غير مشمولة:
+// قائمة التحميل المسبق الكاملة (65 عنصراً) — الصور الكاملة للمعرض (full-*.webp) غير مشمولة:
 // تُطلب فقط عند فتح العارض ثم تُخزَّن بـ cache-first، أو عند ضغط المستخدم زر «تحميل المادة كاملة».
 const APP_SHELL = [
   './',
@@ -22,8 +22,11 @@ const APP_SHELL = [
   'assets/gallery/thumb-01.webp', 'assets/gallery/thumb-02.webp', 'assets/gallery/thumb-03.webp', 'assets/gallery/thumb-04.webp',
   'assets/gallery/thumb-05.webp', 'assets/gallery/thumb-06.webp', 'assets/gallery/thumb-07.webp', 'assets/gallery/thumb-08.webp',
   'assets/fonts/cairo-arabic.woff2', 'assets/fonts/cairo-latin.woff2',
-  'assets/icons/icon.svg', 'assets/icons/icon-192.png',
-  'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png'
+  'favicon.ico', 'assets/icons/favicon.ico', 'assets/icons/favicon-16.png', 'assets/icons/favicon-32.png',
+  'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-1024.png', 'assets/icons/icon-maskable-512.png',
+  'assets/icons/apple-touch-icon.png', 'assets/icons/apple-touch-icon-180.png',
+  'assets/icons/logo-header.png', 'assets/icons/logo-header.webp',
+  'assets/icons/logo-splash.png', 'assets/icons/logo-splash.webp'
 ];
 
 self.addEventListener('install', (event) => {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="مكتبة المواضيع التوعوية في طب وجراحة الفم وتقويم الأسنان — عيادة د. تغريد سعد أبو حطب">
-  <meta name="theme-color" content="#1565C0">
+  <meta name="theme-color" content="#0A2E5C">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="عيادة د. تغريد">
@@ -12,12 +12,11 @@
   <title>المكتبة التثقيفية | عيادة د. تغريد سعد أبو حطب</title>
 
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon-180.png">
   <link rel="apple-touch-icon" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="512x512" href="assets/icons/icon-512.png">
   <!-- خط Cairo محلي مُحمّل مسبقاً: يعمل دون اتصال وبدون خدمات خارجية -->
@@ -27,7 +26,7 @@
   <link rel="stylesheet" href="css/controls.css">
   <!-- تحليلات Cloudflare اختيارية (بدون كوكيز): أضف رمز موقعك في data-cf-beacon لتفعيلها -->
   <!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"YOUR_TOKEN"}'></script> -->
-  <script>(function(){var ok={blue:1,rose_sand_olive:1,emerald_ivory_gold:1},al={light:'rose_sand_olive',red:'rose_sand_olive',blackgold:'emerald_ivory_gold',gold:'emerald_ivory_gold'},co={blue:'#1565C0',rose_sand_olive:'#7A4A3A',emerald_ivory_gold:'#D4AF6A'},s='';try{s=localStorage.getItem('clinic_theme')||localStorage.getItem('taghrid_clinic_theme')||''}catch(e){}var id=al[s]||s;if(!ok[id])id='blue';document.documentElement.setAttribute('data-theme',id);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',co[id]);try{if(sessionStorage.getItem('taghrid_splash_done')==='1')document.documentElement.classList.add('from-splash')}catch(e){}})();</script>
+  <script>(function(){var ok={blue:1,rose_sand_olive:1,emerald_ivory_gold:1},al={light:'rose_sand_olive',red:'rose_sand_olive',blackgold:'emerald_ivory_gold',gold:'emerald_ivory_gold'},co={blue:'#0A2E5C',rose_sand_olive:'#7A4A3A',emerald_ivory_gold:'#D4AF6A'},s='';try{s=localStorage.getItem('clinic_theme')||localStorage.getItem('taghrid_clinic_theme')||''}catch(e){}var id=al[s]||s;if(!ok[id])id='blue';document.documentElement.setAttribute('data-theme',id);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',co[id]);try{if(sessionStorage.getItem('taghrid_splash_done')==='1')document.documentElement.classList.add('from-splash')}catch(e){}})();</script>
   <script>(function(){try{var l=localStorage.getItem('clinic_lang'); if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();</script>
 </head>
 <body data-page="library" data-page-title-key="pages.library.title">
@@ -59,11 +58,11 @@
       </div>
 
       <a href="index.html" class="brand" aria-label="الصفحة الرئيسية لعيادة د. تغريد" data-i18n-aria="ui.mainHomeAria">
-        <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
-            <path d="M32 15c-6-4-15-5-20 1-5.4 6.4-3.8 17-1.6 26 1.9 7.6 3.5 18.4 7.6 18.4 3.8 0 4.8-9.2 7.3-14.9 1.6-3.5 4.4-3.5 6.7 0 2.5 5.7 3.5 14.9 7.3 14.9 4.1 0 5.7-10.8 7.6-18.4 2.2-9 3.8-19.6-1.6-26-5-6-14-5-20-1z" fill="currentColor" opacity=".97"/>
-            <path d="M32 18v14" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" opacity=".3"/>
-          </svg>
+                <span class="brand-icon" aria-hidden="true">
+          <picture>
+            <source srcset="assets/icons/logo-header.webp" type="image/webp">
+            <img src="assets/icons/logo-header.png" alt="" width="160" height="160" decoding="async">
+          </picture>
         </span>
         <span class="brand-text">
           <strong data-i18n="clinic.name">عيادة د. تغريد سعد أبو حطب</strong>

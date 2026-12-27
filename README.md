@@ -2,7 +2,7 @@
 
 تطبيق ويب تقدمي (Progressive Web App) **ثنائي اللغة (العربية RTL / الإنجليزية LTR)**، مبني بـ HTML + CSS + JavaScript خالص، دون خادم خلفي أو قاعدة بيانات أو تسجيل دخول، وجاهز للنشر المجاني على **Cloudflare Pages**.
 
-> **English:** Bilingual (Arabic RTL / English LTR) dental clinic educational PWA built with pure Vanilla HTML/CSS/JS — no backend, database, login, cookies or tracking. See the [English overview](#english-overview) below and the [Brand Identity Kit](brand/README-Brand.md).
+> **English:** Bilingual (Arabic RTL / English LTR) dental clinic educational PWA built with pure Vanilla HTML/CSS/JS — no backend, database, login, cookies or tracking. See the [English overview](#english-overview) below and the [Brand Assets Guide](assets/branding/README.md).
 
 ## هيكل المشروع
 
@@ -34,7 +34,8 @@
 ├── data/i18n/ar.json     # القاموس العربي (الواجهة + البيانات الوصفية)
 ├── data/i18n/en.json     # القاموس الإنجليزي
 ├── data/i18n/topics-en.json # ترجمات عناوين وملخصات المواضيع والتصنيفات
-├── brand/                # الهوية البصرية (شعارات SVG، أيقونات، غلاف، دليل استخدام)
+├── brand/                # مجموعة الهوية البصرية القديمة (شعارات SVG، أيقونات، غلاف) — محفوظة كمرجع
+├── assets/branding/      # الشعار الرسمي المعتمد (source-logo.png) والشعار الكلاسيكي البديل (logo-classic.png) + README
 ├── js/themes.js          # تبديل السمات وحفظها
 ├── js/splash.js          # منطق الشاشة الافتتاحية
 ├── js/status.js          # حالة مفتوح/مغلق حسب توقيت القاهرة
@@ -49,7 +50,7 @@
 ├── data/changelog.json   # سجل الإصدارات
 ├── data/before-after.json# حالات قبل/بعد (فارغ حتى إضافة صور معتمدة)
 ├── data/gallery.json     # عناصر معرض الصور (8 عناصر توضيحية حالياً)
-└── assets/               # الخط المحلي، الأيقونات، الشرائح، ملفات PDF، صور المعرض (assets/gallery/)
+└── assets/               # الخط المحلي، الأيقونات (assets/icons/)، الشعارات (assets/branding/)، الشرائح، ملفات PDF، صور المعرض (assets/gallery/)
 ```
 
 ## المزايا والأقسام (18 قسماً)
@@ -82,7 +83,7 @@
 2. `rose_sand_olive` — **وردي رملي + أخضر زيتي هادئ**: `#FBF6F2` / `#7A4A3A` / `#6F8A6A` / `#2B2320` / `#B5544A`
 3. `emerald_ivory_gold` — **زمردي داكن + عاجي + ذهبي**: `#0F2A24` / `#16382F` / `#D4AF6A` / `#F7F1E3` / `#F5EFE2`
 
-شاشة الافتتاحية (`splash.html` / `css/splash.css` / `js/splash.js`) تعكس السمة واللغة المختارتين قبل أول رسم، و`manifest.json` يحتفظ بـ `theme_color: #0A2E5C` المتوافق مع السمة الافتراضية مع حقول `*_en` للنسخة الإنجليزية.
+شاشة الافتتاحية (`splash.html` / `css/splash.css` / `js/splash.js`) تعكس السمة واللغة المختارتين قبل أول رسم، و`manifest.json` يستخدم `theme_color: #0A2E5C` (أزرق داكن متناسق مع الشعار الرسمي والسمة الافتراضية) و`background_color: #FFFFFF` (خلفية الأيقونات البيضاء) مع حقول `*_en` للنسخة الإنجليزية.
 
 ### معرض الصور في الرئيسية (`#gallery`)
 - يظهر قسم «معرض الصور» في الصفحة الرئيسية بين «تصفّح حسب الموضوع» و«خدمات سريعة»، ويُدار بالكامل عبر `data/gallery.json` (المخطط: `items[]` بالحقول `id, image, full, title_ar, title_en, desc_ar, desc_en, category, placeholder?, date?`) ويمكن الوصول إليه من رابط «المعرض» في قائمة «المزيد» في جميع الصفحات.
@@ -95,14 +96,20 @@
 1. ضع الصورة المصغّرة الجديدة بصيغة WebP بعرض 300–400px وجودة 70–80% مكان `assets/gallery/thumb-XX.webp` (نسبة 4:3 مفضّلة، والمقاس الحالي 400×300).
 2. ضع الصورة الكاملة بصيغة WebP بعرض أقصى 1200px مكان `assets/gallery/full-XX.webp` (المقاس الحالي 1200×900) بنفس رقم العنصر.
 3. عدّل `data/gallery.json`: حدّث `title_ar` و`title_en` و`desc_ar` و`desc_en` و`category`، واحذف `"placeholder": true` من العنصر بعد استبداله (تُزال شارة «توضيحي» والملاحظة تلقائياً عندما تصبح كل العناصر حقيقية).
-4. لإضافة صورة جديدة: أضف ملفي `thumb-XX.webp` و`full-XX.webp` في `assets/gallery/` وعنصراً جديداً في `data/gallery.json`، ثم أضف الصورة المصغّرة إلى `APP_SHELL` في `sw.js` وارفع `CACHE_NAME` (من `v8` إلى `v9`).
+4. لإضافة صورة جديدة: أضف ملفي `thumb-XX.webp` و`full-XX.webp` في `assets/gallery/` وعنصراً جديداً في `data/gallery.json`، ثم أضف الصورة المصغّرة إلى `APP_SHELL` في `sw.js` وارفع `CACHE_NAME` (من `v9` إلى `v10`).
 5. لا تنشر صور «قبل/بعد» أو صور الفريق أو الطبيبة إلا بعد الحصول على موافقة خطية، وتأكد من عدم ظهور بيانات مرضى في الصور.
 
 ### اللغة والاتجاه (AR / EN)
 المفتاح `clinic_lang` في `localStorage` (الافتراضي `ar`)، ويُطبَّق قبل أول رسم في جميع الصفحات. شريط التحكم الزجاجي الموحد في الترويسة يضم `AR | EN` ونقاط السمات الثلاث مع قرص دوران 180°، ويبدّل اللغة **فوراً دون إعادة تحميل** عبر القواميس المحمّلة مسبقاً في `js/i18n.js` وحدث `languageChanged`؛ عند غياب ترجمة إنجليزية يظهر النص العربي الأصلي مع وسم `AR` صغير. تُترجم الواجهة والأسئلة الشائعة والخدمات والنصائح وسجل التحديثات و58 موضوعاً، مع إبقاء رقم الهاتف والروابط والأرقام دون ترجمة.
 
-### الهوية البصرية
-مجموعة الشعارات والأيقونات وغلاف التواصل الاجتماعي بصيغة SVG أولاً مع صادرات PNG/ICO جاهزة في مجلد `brand/` (انظر `brand/README-Brand.md` و`brand/export-icons.html`). الأيقونات النشطة في `assets/icons/` (`icon.svg`، `icon-192/512/1024.png`، `icon-maskable-512.png`، `apple-touch-icon.png`، `favicon.ico`).
+### الهوية البصرية والشعار الرسمي
+- **الشعار الرسمي المعتمد:** السن الأبيض ثلاثي الأبعاد مع المدارات الزرقاء/الحمراء — المصدر في `assets/branding/source-logo.png`، وتُولَّد منه كل الأيقونات والشعارات في `assets/icons/` (انظر `assets/branding/README.md`).
+- **أيقونات التطبيق (PWA / iOS / Android / سطح المكتب):** `icon-1024.png` (الأساس للمتاجر)، `icon-512.png`، `icon-192.png`، `icon-maskable-512.png` (منطقة آمنة 80%، `purpose: "any maskable"`)، `apple-touch-icon-180.png` (غير شفافة)، و`apple-touch-icon.png` — جميعها بخلفية بيضاء `#FFFFFF` وهامش آمن 10% مع الحفاظ على كامل الشعار دون قص أو تمدد.
+- **الفافيكون:** `favicon.ico` في الجذر (16/32/48) و`assets/icons/favicon-16.png` و`favicon-32.png` بخلفية شفافة، وروابط `<link rel="icon">` و`apple-touch-icon` في جميع الصفحات تشير إلى الملفات الجديدة.
+- **شعار الهيدر:** `assets/icons/logo-header.png` + `logo-header.webp` (شفاف 160×160) داخل لوحة بيضاء مستديرة `.brand-icon` في جميع الصفحات، ليبقى واضحاً في السمات الثلاث (الأزرق الداكن، الوردي الرملي الفاتح، الزمردي الداكن).
+- **شاشة الافتتاح:** `assets/icons/logo-splash.png` + `logo-splash.webp` (شفاف 512×512) في شاشة `splash.html` وفي الشاشة المدمجة في `index.html`، مع الحفاظ على الحلقة والجزيئات والحركات الحالية.
+- **الشعار الكلاسيكي البديل:** التفاحة الحمراء + السن في `assets/branding/logo-classic.png` (مناسب لبطاقات العيادة وصفحة الفيسبوك والغلاف).
+- **مجموعة `brand/` القديمة** (شعارات SVG وأيقونات `icon.svg`/`favicon.svg`/`icon-maskable.svg`) محفوظة دون حذف كمرجع تاريخي فقط ولم تعد مرجوعة من الصفحات أو المانيفست أو الـ Service Worker.
 
 ### مفاتيح التخزين المحلي
 `clinic_theme`، `clinic_lang`، `clinic_favorites`، `clinic_mycare`، `clinic_checklist`، `clinic_font_size`، `clinic_app_opens`، `clinic_last_seen_version`، `clinic_reminders` (+ `clinic_offline_ready` و`clinic_app_rating`). لا كوكيز ولا بيانات تُرسل لأي خادم.
@@ -117,7 +124,7 @@
 
 ## الأداء والعمل دون اتصال
 - مجموع ملفات JS غير المضغوطة ≈ 97KB، وبعد ضغط Cloudflare (Brotli/gzip) ≈ **28KB** فقط — أقل من حد 80KB.
-- جميع الصفحات وملفات JSON (بما فيها القواميس و`data/gallery.json`) والخط والسمات وصور المعرض المصغّرة الثماني مُخزّنة مسبقاً في `sw.js` (`taghrid-dental-v8` — 55 عنصراً)، وزر «تحميل المادة كاملة» يحفظ الشرائح وملفات PDF والصور الكاملة للمعرض (≈100 ميجابايت) للعمل الكامل دون إنترنت. الصور الكاملة للمعرض لا تُحمَّل إلا عند فتح العارض (أو عند طلب التحميل الكامل) وتُخزَّن بـ cache-first.
+- جميع الصفحات وملفات JSON (بما فيها القواميس و`data/gallery.json`) والخط والسمات وصور المعرض المصغّرة الثماني والشعارات والأيقونات الجديدة مُخزّنة مسبقاً في `sw.js` (`taghrid-dental-v9` — 65 عنصراً)، وزر «تحميل المادة كاملة» يحفظ الشرائح وملفات PDF والصور الكاملة للمعرض (≈100 ميجابايت) للعمل الكامل دون إنترنت. الصور الكاملة للمعرض لا تُحمَّل إلا عند فتح العارض (أو عند طلب التحميل الكامل) وتُخزَّن بـ cache-first.
 - عند تعديل ملفات CSS/JS، ارفع `CACHE_NAME` في `sw.js` و`js/app.js` إلى إصدار أعلى لتحديث ذاكرة التخزين لدى المستخدمين.
 
 ## النشر على Cloudflare Pages
@@ -153,8 +160,8 @@ Oral Medicine, Oral Surgery & Orthodontics Specialist · Next to Al-Sabaa Mosque
 - **Bilingual AR/EN:** instant switch via `clinic_lang` with no page reload, RTL/LTR layout, preloaded dictionaries, localized UI and content, Arabic originals retained with an `AR` fallback badge when a translation is missing. Phone numbers, URLs and figures stay untranslated.
 - **Three exact themes:** `blue` (default), `rose_sand_olive`, `emerald_ivory_gold`, stored in `clinic_theme`; legacy aliases migrate automatically.
 - **Home photo gallery (`#gallery`):** responsive 2/3/4-column grid, category filters (`all`, `clinic`, `before_after`, `team`, `equipment`), empty state, and an accessible RTL/LTR lightbox (keyboard, swipe, focus trap, `var(--accent)` close button). Thumbnails are precached; full images load only when the lightbox opens. Images are currently clearly marked illustrative placeholders defined in `data/gallery.json` — see the Arabic section above for replacement steps.
-- **Offline & privacy:** installable service worker (`taghrid-dental-v8`, 55 precached shell entries), local-only `localStorage`, no cookies, no tracking, no backend.
-- **Brand kit:** SVG-first identity assets and usage guide in [`brand/README-Brand.md`](brand/README-Brand.md).
+- **Brand & app icon:** official logo is the 3D white tooth with blue/red orbits (`assets/branding/source-logo.png`), generated into all PWA/iOS/Android/desktop icons (`assets/icons/icon-1024/512/192.png`, `icon-maskable-512.png`, `apple-touch-icon-180.png`, `favicon.ico` + PNG favicons) and transparent header/splash logos (`logo-header.png/.webp`, `logo-splash.png/.webp`). Manifest `theme_color` is `#0A2E5C` and `background_color` is `#FFFFFF`. The apple+tooth classic logo is kept as an alternate in `assets/branding/logo-classic.png`; see [`assets/branding/README.md`](assets/branding/README.md). The older `brand/` SVG kit remains as a legacy reference.
+- **Offline & privacy:** installable service worker (`taghrid-dental-v9`, 65 precached shell entries), local-only `localStorage`, no cookies, no tracking, no backend.
 - **Hosting:** free Cloudflare Pages Direct Upload (root as output directory, no build command).
 
 *Educational content from the clinic; not a substitute for consulting a qualified dentist.*

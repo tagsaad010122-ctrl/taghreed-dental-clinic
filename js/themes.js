@@ -16,7 +16,7 @@
   };
 
   var THEMES = [
-    { id: 'blue',              name: 'أزرق طبي رقمي',                  color: '#1565C0', bg: '#0A2E5C' },
+    { id: 'blue',              name: 'أزرق طبي رقمي',                  color: '#0A2E5C', bg: '#0A2E5C' },
     { id: 'rose_sand_olive',   name: 'وردي رملي + أخضر زيتي هادئ',    color: '#7A4A3A', bg: '#FBF6F2' },
     { id: 'emerald_ivory_gold',name: 'زمردي داكن + عاجي + ذهبي',      color: '#D4AF6A', bg: '#0F2A24' }
   ];

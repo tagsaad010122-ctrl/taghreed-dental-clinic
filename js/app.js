@@ -41,7 +41,7 @@
   };
 
   var APP_VERSION = '2.0.0';
-  var CACHE_NAME = 'taghrid-dental-v8';
+  var CACHE_NAME = 'taghrid-dental-v9';
   var KEYS = {
     theme: 'clinic_theme',
     favorites: 'clinic_favorites',
@@ -1102,8 +1102,10 @@
       'data/topics.json', 'data/topics.js', 'data/faq.json', 'data/services.json',
       'data/tips.json', 'data/changelog.json', 'data/before-after.json', 'data/gallery.json',
       'assets/fonts/cairo-arabic.woff2', 'assets/fonts/cairo-latin.woff2',
-      'assets/icons/icon.svg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
-      'assets/icons/icon-maskable-512.png'].concat(PAGES_LIST);
+      'favicon.ico', 'assets/icons/favicon-16.png', 'assets/icons/favicon-32.png',
+      'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-1024.png',
+      'assets/icons/icon-maskable-512.png', 'assets/icons/apple-touch-icon.png', 'assets/icons/apple-touch-icon-180.png',
+      'assets/icons/logo-header.png', 'assets/icons/logo-header.webp', 'assets/icons/logo-splash.png', 'assets/icons/logo-splash.webp'].concat(PAGES_LIST);
     state.topics.forEach(function (x) {
       (x.slides || []).forEach(function (s) { urls.push(s); });
       if (x.pdf) urls.push(x.pdf);

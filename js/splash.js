@@ -17,7 +17,7 @@
   var FADE_OUT    = 400;                      // مدة التلاشي قبل الانتقال
 
   var THEMES = {
-    blue:               { color: '#1565C0', bg: '#0A2E5C' },
+    blue:               { color: '#0A2E5C', bg: '#0A2E5C' },
     rose_sand_olive:    { color: '#7A4A3A', bg: '#FBF6F2' },
     emerald_ivory_gold: { color: '#D4AF6A', bg: '#0F2A24' }
   };
