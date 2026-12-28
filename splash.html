@@ -22,29 +22,8 @@
   <link rel="stylesheet" href="css/splash.css">
 
   <!-- تطبيق السمة قبل أول رسم لتفادي أي وميض لوني (Flash of Wrong Theme) -->
-  <script>
-    (function () {
-      var valid = { blue: 1, rose_sand_olive: 1, emerald_ivory_gold: 1 };
-      var alias = {
-        light: 'rose_sand_olive', red: 'rose_sand_olive',
-        blackgold: 'emerald_ivory_gold', gold: 'emerald_ivory_gold'
-      };
-      var colors = { blue: '#0A2E5C', rose_sand_olive: '#7A4A3A', emerald_ivory_gold: '#D4AF6A' };
-      var saved = '';
-      try {
-        saved = localStorage.getItem('clinic_theme') || localStorage.getItem('taghrid_clinic_theme') || '';
-      } catch (e) {}
-      var id = alias[saved] || saved;
-      if (!valid[id]) id = 'blue';
-      document.documentElement.setAttribute('data-theme', id);
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', colors[id]);
-      var lang = 'ar';
-      try { if (localStorage.getItem('clinic_lang') === 'en') lang = 'en'; } catch (e) {}
-      document.documentElement.setAttribute('lang', lang);
-      document.documentElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
-    })();
-  </script>
+
+  <script src="js/theme-init.js"></script>
 </head>
 <body>
   <!-- ==================== الشاشة الافتتاحية الكاملة ==================== -->

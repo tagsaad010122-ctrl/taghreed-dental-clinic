@@ -41,7 +41,7 @@
   };
 
   var APP_VERSION = '2.0.0';
-  var CACHE_NAME = 'taghrid-dental-v9';
+  var CACHE_NAME = 'taghrid-dental-v11';
   var KEYS = {
     theme: 'clinic_theme',
     favorites: 'clinic_favorites',
@@ -50,7 +50,9 @@
     fontSize: 'clinic_font_size',
     lastSeen: 'clinic_last_seen_version',
     reminders: 'clinic_reminders',
-    offlineReady: 'clinic_offline_ready'
+    offlineReady: 'clinic_offline_ready',
+    fbLastSeen: 'clinic_fb_last_seen',
+    fbCache: 'clinic_fb_cache'
   };
 
   /* ===================== أيقونات SVG مدمجة ===================== */
@@ -397,6 +399,18 @@
         '<div class="stat"><strong>' + totalPdf + '</strong><span>' + escapeHtml(t('home.statPdf')) + '</span></div>' +
       '</div>' +
 
+      '<section id="clinic_updates" class="updates-section" aria-labelledby="updatesTitle" tabindex="-1">' +
+        '<div class="updates-head">' +
+          '<h2 class="section-title" id="updatesTitle">' + escapeHtml(t('updates.title')) +
+            ' <span class="section-sub">' + escapeHtml(t('updates.sub')) + '</span></h2>' +
+          '<a class="updates-page-link" href="updates.html" aria-label="' + escapeHtml(t('updates.open_page_aria')) + '">' +
+            escapeHtml(t('updates.open_page')) +
+            ' <svg class="updates-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+          '</a>' +
+        '</div>' +
+        '<div id="updatesRoot" class="updates-root"></div>' +
+      '</section>' +
+
       (window.ClinicFeedback && ClinicFeedback.shouldPromptRating() ? ratingPromptHtml() : '') +
 
       '<h2 class="section-title">' + escapeHtml(t('home.browseTitle')) + ' <span class="section-sub">' + escapeHtml(t('home.browseSub')) + '</span></h2>' +
@@ -425,6 +439,7 @@
         icon('book', 19) + ' ' + escapeHtml(t('home.fullLibrary')) + '</a></div>' +
       offlineCardHtml() + disclaimerHtml() + '</div>';
     if (window.ClinicGallery) window.ClinicGallery.mount(document.getElementById('galleryRoot'));
+    if (window.ClinicUpdates) window.ClinicUpdates.mount(document.getElementById('updatesRoot'));
   }
   function quickCard(href, ic, title, sub) {
     return '<a class="card quick-card" href="' + href + '"><span class="quick-icon">' + icon(ic, 22) +
@@ -934,6 +949,16 @@
     });
   }
 
+  /* ===================== 13-ب) تحديثات العيادة (فيسبوك) ===================== */
+  function renderUpdates() {
+    appEl.innerHTML = '<div class="view">' +
+      pageHead(t('updates.title'), t('updates.sub')) +
+      '<section id="clinic_updates" class="updates-section" aria-label="' + escapeHtml(t('updates.title')) + '" tabindex="-1">' +
+        '<div id="updatesRoot" class="updates-root"></div>' +
+      '</section>' + disclaimerHtml() + '</div>';
+    if (window.ClinicUpdates) window.ClinicUpdates.mount(document.getElementById('updatesRoot'));
+  }
+
   /* ===================== 14) سياسة الخصوصية ===================== */
   function renderPrivacy() {
     var phoneLink = '<a href="' + CLINIC.phoneHref + '" dir="ltr">' + CLINIC.phoneDisplay + '</a>';
@@ -1084,7 +1109,7 @@
   /* ===================== التحميل الكامل دون اتصال ===================== */
   var PAGES_LIST = ['index.html', 'splash.html', 'library.html', 'topic.html', 'booking.html',
     'emergency.html', 'my-care.html', 'checklist.html', 'faq.html', 'before-after.html',
-    'tips.html', 'services.html', 'feedback.html', 'about.html', 'whats-new.html', 'privacy.html'];
+    'tips.html', 'services.html', 'feedback.html', 'about.html', 'whats-new.html', 'updates.html', 'privacy.html'];
   async function preloadAllForOffline() {
     if (state.downloading) return;
     if (!('caches' in window)) { toast(t('offline.unsupported')); return; }
@@ -1096,11 +1121,11 @@
     if (btn) btn.disabled = true;
     if (wrap) wrap.hidden = false;
 
-    var urls = ['./', 'manifest.json', 'css/style.css', 'css/themes.css', 'css/splash.css', 'css/controls.css', 'css/gallery.css',
-      'js/app.js', 'js/themes.js', 'js/splash.js', 'js/status.js', 'js/feedback.js', 'js/i18n.js', 'js/gallery.js',
+    var urls = ['./', 'manifest.json', 'css/style.css', 'css/themes.css', 'css/splash.css', 'css/controls.css', 'css/gallery.css', 'css/updates.css',
+      'js/theme-init.js', 'js/app.js', 'js/themes.js', 'js/splash.js', 'js/status.js', 'js/feedback.js', 'js/i18n.js', 'js/gallery.js', 'js/updates.js',
       'data/i18n/ar.json', 'data/i18n/en.json', 'data/i18n/topics-en.json',
       'data/topics.json', 'data/topics.js', 'data/faq.json', 'data/services.json',
-      'data/tips.json', 'data/changelog.json', 'data/before-after.json', 'data/gallery.json',
+      'data/tips.json', 'data/changelog.json', 'data/before-after.json', 'data/gallery.json', 'data/facebook.json',
       'assets/fonts/cairo-arabic.woff2', 'assets/fonts/cairo-latin.woff2',
       'favicon.ico', 'assets/icons/favicon-16.png', 'assets/icons/favicon-32.png',
       'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-1024.png',
@@ -1147,7 +1172,11 @@
     if (fav) {
       e.stopPropagation();
       setFav(fav.getAttribute('data-fav'));
-      if (state.page === 'library') renderTopicsResult();
+      if (state.page === 'library') {
+        renderTopicsResult();
+        var favCount = appEl.querySelector('[data-cat="favorites"] .chip-count');
+        if (favCount) favCount.textContent = '(' + state.favorites.size + ')';
+      }
       else if (state.page === 'topic') {
         var isFav = state.favorites.has(fav.getAttribute('data-fav'));
         fav.setAttribute('aria-pressed', String(isFav));
@@ -1248,6 +1277,7 @@
         case 'feedback': renderFeedback(); break;
         case 'about': renderAbout(); break;
         case 'whatsnew': renderWhatsNew(state.data.changelog || FALLBACK.changelog); break;
+        case 'updates': renderUpdates(); break;
         case 'privacy': renderPrivacy(); break;
         case 'rating': renderRating(); break;
         case 'share': renderShare(); break;
@@ -1260,7 +1290,9 @@
     }).catch(function (err) {
       appEl.innerHTML = '<div class="empty-state"><h3>' + escapeHtml(t('msg.errorTitle')) + '</h3><p>' +
         escapeHtml(t('msg.errorHint')) + '</p>' +
-        '<button class="btn btn-primary" onclick="location.reload()">' + escapeHtml(t('msg.retry')) + '</button></div>';
+        '<button class="btn btn-primary" type="button" id="errorRetryBtn">' + escapeHtml(t('msg.retry')) + '</button></div>';
+      var retryBtn = document.getElementById('errorRetryBtn');
+      if (retryBtn) retryBtn.addEventListener('click', function () { location.reload(); });
       console.error(err);
     });
   }

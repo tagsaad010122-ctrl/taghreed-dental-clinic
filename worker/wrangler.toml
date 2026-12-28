@@ -1,0 +1,37 @@
+# ==========================================================================
+# إعداد Worker تحديثات فيسبوك — عيادة د. تغريد سعد أبو حطب
+# ضع هذا الملف داخل مجلد worker/ ولا تنقله إلى جذر المستودع:
+#   - النشر يتم من حاسوب العيادة فقط:  cd worker ثم  wrangler deploy
+#   - وجود wrangler.toml في الجذر قد يتعارض مع نشر التطبيق الثابت التلقائي
+#     (taghreed-dental-clinic-app) المرتبط بفرع main.
+# التوكن FB_PAGE_TOKEN لا يُكتب هنا أبداً؛ يُضاف بأمر:
+#   wrangler secret put FB_PAGE_TOKEN
+# ==========================================================================
+
+name = "facebook-feed-worker"
+main = "facebook-feed-worker.js"
+compatibility_date = "2025-01-15"
+workers_dev = true
+
+[vars]
+# معرّف صفحة العيادة على فيسبوك (ليس سراً). يمكن أيضاً وضعه كـ Secret إن رغبت.
+FB_PAGE_ID = "61590198012967"
+
+# تخزين مؤقت اختياري عبر KV (موصى به للثبات بين النسخ والمواقع):
+# 1) wrangler kv namespace create FEED_CACHE
+# 2) انسخ المعرّف وأزل التعليق عن السطور التالية:
+# [[kv_namespaces]]
+# binding = "FEED_CACHE"
+# id = "<KV_NAMESPACE_ID>"
+
+# ملاحظة حول النطاق (Route):
+# التطبيق منشور على نطاق workers.dev الفرعي، و Cloudflare لا يدعم Routes على
+# نطاقات *.workers.dev. لذلك يكفي نشر هذا العامل باسم facebook-feed-worker
+# ليعمل تلقائياً على:
+#   https://facebook-feed-worker.taghreed-dental-clinic.workers.dev/api/facebook-feed
+# والتطبيق يتصل به تلقائياً (CORS مسموح لنطاق التطبيق فقط).
+# إن أردت لاحقاً نفس المسار /api/facebook-feed على نطاقك الخاص (Custom Domain
+# أو Zone Route) أزل التعليق عن route المناسب بعد إضافة النطاق إلى Cloudflare.
+# routes = [
+#   { pattern = "app.example.com/api/facebook-feed", custom_domain = false }
+# ]

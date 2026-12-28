@@ -1,0 +1,186 @@
+/* ==========================================================================
+   تحديثات العيادة من فيسبوك — عيادة د. تغريد سعد أبو حطب
+   - الألوان من متغيرات السمات الثلاث فقط (blue / rose_sand_olive / emerald_ivory_gold)
+   - خصائص منطقية (inline-start/end, block) لدعم RTL/LTR تلقائياً
+   - الشبكة: عمود هاتف / عمودان جهاز لوحي / 3 أعمدة سطح مكتب
+   - حالات: تحميل (هيكل عظمي)، جاهز، فارغ، دون اتصال
+   ========================================================================== */
+
+/* ---------- القسم والعنوان ---------- */
+.updates-section { scroll-margin-top: 86px; }
+.updates-section:focus { outline: none; }
+.updates-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+  margin: 32px 0 14px;
+}
+.updates-head .section-title { margin: 0; flex: 1 1 auto; flex-wrap: wrap; row-gap: 2px; min-width: 0; }
+.updates-head .section-sub { line-height: 1.6; }
+.updates-page-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  flex-shrink: 0; min-height: 40px; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--card-border); background: var(--surface-alt); color: var(--text-strong);
+  font-size: .8rem; font-weight: 800; text-decoration: none; line-height: 1.2;
+  transition: border-color .2s ease, color .2s ease, transform .2s ease, background-color .3s ease;
+}
+.updates-page-link:hover { border-color: var(--primary-light); color: var(--primary-light); transform: translateY(-1px); }
+.updates-page-link .updates-arrow { transition: transform .2s ease; }
+html[dir="rtl"] .updates-page-link .updates-arrow { transform: scaleX(-1); }
+
+.updates-root { display: block; }
+.updates-root[aria-busy="true"] { cursor: progress; }
+
+/* ---------- شريط الحالة (دون اتصال / آخر تحديث) ---------- */
+.updates-status {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin: 0 0 12px; color: var(--muted); font-size: .8rem; font-weight: 700;
+}
+.updates-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 30px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--card-border); background: var(--surface-alt); color: var(--text-strong);
+  font-size: .78rem; font-weight: 800; line-height: 1.35;
+}
+.updates-chip-offline { background: var(--danger-soft); border-color: var(--danger-border); }
+.updates-chip-offline svg { color: var(--danger); flex-shrink: 0; }
+.updates-updated { line-height: 1.5; }
+
+/* ---------- حالة التحميل ---------- */
+.updates-status-loading { color: var(--muted); }
+.updates-spinner {
+  display: inline-block; flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--divider); border-top-color: var(--primary-light);
+  animation: updatesSpin .8s linear infinite;
+}
+@keyframes updatesSpin { to { transform: rotate(360deg); } }
+
+/* ---------- شبكة البطاقات ---------- */
+.updates-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 640px) {
+  .updates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .updates-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.update-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  padding: 0; border-radius: 22px;
+  transition: border-color .25s ease, box-shadow .25s ease, background-color .3s ease;
+}
+.update-card.is-new { border-color: var(--primary-light); box-shadow: var(--shadow-hover); }
+
+.update-media {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  background: var(--surface-alt); border-block-end: 1px solid var(--divider);
+}
+.update-media[hidden] { display: none; }
+.update-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.update-body {
+  display: flex; flex-direction: column; gap: 10px; flex: 1;
+  padding: 16px 16px 18px;
+}
+.update-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 26px; }
+.update-time { color: var(--muted); font-size: .78rem; font-weight: 700; line-height: 1.4; }
+
+.update-new-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 24px; padding: 2px 10px; border-radius: 999px;
+  background: var(--danger); color: var(--on-brand);
+  font-size: .72rem; font-weight: 800; line-height: 1.2; letter-spacing: .2px;
+  white-space: nowrap;
+}
+/* في السمة الزمردية الذهبية تكون شارة «جديد» ذهبية لتحقيق تباين عالٍ */
+html[data-theme="emerald_ivory_gold"] .update-new-badge,
+html[data-theme="emerald_ivory_gold"] .updates-nav-badge,
+html[data-theme="blackgold"] .update-new-badge,
+html[data-theme="blackgold"] .updates-nav-badge,
+html[data-theme="gold"] .update-new-badge,
+html[data-theme="gold"] .updates-nav-badge { background: var(--primary); color: var(--on-primary); }
+
+.update-message {
+  margin: 0; color: var(--text); font-size: .95rem; line-height: 1.75;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.update-no-text { color: var(--muted); font-style: italic; }
+
+.update-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.update-actions .btn {
+  flex: 1 1 140px; min-height: 44px; padding: 8px 12px;
+  font-size: .82rem; line-height: 1.3; text-align: center; gap: 6px;
+}
+.update-actions .btn svg { flex-shrink: 0; }
+.update-actions .update-more { flex: 1.5 1 190px; }
+.update-share { color: var(--text-strong); }
+
+/* ---------- الهيكل العظمي للتحميل ---------- */
+.update-skeleton { pointer-events: none; }
+.update-skeleton-media {
+  aspect-ratio: 16 / 9; background: var(--divider);
+  border-block-end: 1px solid var(--card-border);
+  animation: updatesPulse 1.4s ease-in-out infinite;
+}
+.update-skeleton-body { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.update-skeleton-line {
+  display: block; height: 12px; border-radius: 999px; background: var(--divider);
+  animation: updatesPulse 1.4s ease-in-out infinite;
+}
+.update-skeleton-line.w85 { width: 85%; }
+.update-skeleton-line.w60 { width: 60%; }
+.update-skeleton-line.w40 { width: 40%; }
+@keyframes updatesPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
+/* ---------- الحالة الفارغة ---------- */
+.updates-empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+  padding: 36px 20px; border-style: dashed;
+}
+.updates-empty-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 76px; height: 76px; border-radius: 50%; margin-bottom: 4px;
+  background: var(--surface-alt); color: var(--primary-light);
+}
+.updates-empty h3 { margin: 0; color: var(--text-strong); font-size: 1.05rem; font-weight: 800; }
+.updates-empty p { margin: 0 0 10px; max-width: 46ch; color: var(--muted); font-size: .88rem; line-height: 1.7; }
+.updates-follow { min-height: 44px; }
+
+/* ---------- تذييل البطاقات (عرض الكل) ---------- */
+.updates-footer { display: flex; justify-content: center; margin-top: 16px; }
+.updates-viewall { min-height: 44px; }
+
+/* ---------- شارات التنقل (شريط سفلي + قائمة المزيد) ---------- */
+.updates-nav-badge {
+  position: absolute; top: 6px; inset-inline-start: calc(50% - 22px);
+  display: inline-grid; place-items: center;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  background: var(--danger); color: var(--on-brand);
+  font-size: .66rem; font-weight: 800; line-height: 1; letter-spacing: 0;
+  pointer-events: none;
+}
+.updates-menu-badge { margin-inline-start: auto; }
+.updates-nav-badge[hidden],
+.updates-menu-badge[hidden],
+.update-new-badge[hidden] { display: none !important; }
+
+@media (max-width: 380px) {
+  .bottom-nav .nav-item { font-size: .66rem; gap: 2px; padding-inline: 1px; }
+  .bottom-nav .nav-icon svg { width: 20px; height: 20px; }
+  .bottom-nav .updates-nav-badge { top: 4px; inset-inline-start: calc(50% - 20px); }
+  .updates-head { margin-top: 26px; }
+  .update-actions .btn { flex-basis: 100%; }
+}
+
+@media (min-width: 900px) {
+  .updates-nav-badge { position: static; margin-inline-start: 4px; }
+}
+
+/* ---------- إبراز التركيز للوحة المفاتيح ---------- */
+.updates-page-link:focus-visible,
+.update-actions .btn:focus-visible,
+.updates-viewall:focus-visible,
+.updates-follow:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}

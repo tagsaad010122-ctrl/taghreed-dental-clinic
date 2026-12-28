@@ -1,12 +1,18 @@
-# نظام التشغيل / محررات
+# نظام التشغيل / محررات / اعتماديات
+node_modules/
 .DS_Store
 Thumbs.db
+*.log
 *.tmp
 *.bak
 .vscode/
 .idea/
 
 # لا تُرفع مفاتيح أو بيانات اعتماد
+.env
 *.pem
 *.key
-.env
+.dev.vars
+worker/.dev.vars
+.wrangler/
+worker/.wrangler/
