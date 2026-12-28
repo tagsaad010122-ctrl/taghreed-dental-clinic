@@ -5,7 +5,7 @@
  * صور منشورات فيسبوك المصغّرة: الذاكرة أولاً بحد أقصى 20 صورة (FIFO)
  * عند تعديل أي ملف ثابت، ارفع CACHE_NAME لتُحدَّث النسخة لدى المستخدمين.
  */
-const CACHE_NAME = 'taghrid-dental-v11';
+const CACHE_NAME = 'taghrid-dental-v12';
 const FEED_CACHE = 'taghrid-feed-v1';
 const FB_IMG_CACHE = 'taghrid-fb-img-v1';
 const FEED_PATH = '/api/facebook-feed';
@@ -36,9 +36,12 @@ const APP_SHELL = [
   'assets/icons/logo-splash.png', 'assets/icons/logo-splash.webp'
 ];
 
+// جلب عناصر الهيكل بتجاوز ذاكرة المتصفح الوسيطة (لأن /assets/* تُخدَم بـ immutable)
+const SHELL_REQUESTS = APP_SHELL.map((u) => new Request(new URL(u, self.location.href).href, { cache: 'reload' }));
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((c) => c.addAll(APP_SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((c) => c.addAll(SHELL_REQUESTS)).then(() => self.skipWaiting())
   );
 });
 
