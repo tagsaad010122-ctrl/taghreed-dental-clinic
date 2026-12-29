@@ -2,12 +2,15 @@
  * facebook-feed-worker — وسيط قراءة فقط بين تطبيق العيادة وصفحة الفيسبوك
  * ---------------------------------------------------------------------------
  * - نقطة النهاية: GET /api/facebook-feed  (أي مسار آخر يعيد 404)
- * - يقرأ آخر 6 منشورات عامة من صفحة العيادة عبر Facebook Graph API v19.0
+ * - المصدر الأساسي عند وجود التوكن: Facebook Graph API v19.0
  *   بالحقول: id, message, created_time, permalink_url, full_picture فقط.
- * - التوكن FB_PAGE_TOKEN يُقرأ من Cloudflare Secrets فقط ولا يُكتب في الكود
- *   ولا يُعاد في أي استجابة ولا يُسجَّل في السجلات.
+ * - المصدر الاحتياطي (ويعمل دون أي توكن): صفحة Page Plugin العامة على فيسبوك
+ *   التي تُعيد آخر المنشورات العامة داخل JSON مضمَّن (timelinePosts)؛
+ *   لا تتطلب تسجيل دخول ولا صلاحيات ولا مفاتيح.
+ * - التوكن FB_PAGE_TOKEN (اختياري) يُقرأ من Cloudflare Secrets فقط ولا يُكتب
+ *   في الكود ولا يُعاد في أي استجابة ولا يُسجَّل في السجلات.
  * - تخزين مؤقت 15 دقيقة (900 ثانية) عبر Cache API + ذاكرة العامل، مع دعم
- *   اختياري لـ KV عبر الربط FEED_CACHE. عند فشل Graph API يعيد آخر نسخة
+ *   اختياري لـ KV عبر الربط FEED_CACHE. عند فشل المصدرين يعيد آخر نسخة
  *   مخزّنة (حتى لو انتهت مدتها) وإن لم توجد يعيد 200 مع items: [].
  * - CORS: يُسمح فقط لنطاق التطبيق الرسمي (وللتنمية المحلية على localhost).
  * - المخرجات: { updated_at: ISO, items: [{ id, message, created_time,
@@ -19,6 +22,8 @@ const PAGE_URL = 'https://www.facebook.com/profile.php?id=61590198012967';
 const FEED_PATH = '/api/facebook-feed';
 const GRAPH_FIELDS = 'id,message,created_time,permalink_url,full_picture';
 const GRAPH_LIMIT = 6;
+const PLUGIN_ENDPOINT = 'https://www.facebook.com/plugins/page.php';
+const PLUGIN_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const CACHE_TTL_SECONDS = 900; // 15 دقيقة
 const CACHE_TTL_MS = CACHE_TTL_SECONDS * 1000;
 const KV_KEY = 'facebook-feed:latest';
@@ -146,11 +151,16 @@ async function writeEntry(env, keyUrl, entry) {
 }
 
 /* ===================== Graph API (قراءة فقط) ===================== */
-async function fetchFromGraph(env) {
+function resolvePageId(env) {
   const pageId = String((env && env.FB_PAGE_ID) || DEFAULT_PAGE_ID).trim();
+  if (!/^[A-Za-z0-9_.-]+$/.test(pageId)) throw new Error('invalid_page_id');
+  return pageId;
+}
+
+async function fetchFromGraph(env) {
+  const pageId = resolvePageId(env);
   const token = env && env.FB_PAGE_TOKEN;
   if (!token) throw new Error('missing_token');
-  if (!/^[A-Za-z0-9_.-]+$/.test(pageId)) throw new Error('invalid_page_id');
 
   const graphUrl = 'https://graph.facebook.com/' + GRAPH_VERSION + '/' +
     encodeURIComponent(pageId) + '/posts?fields=' + GRAPH_FIELDS +
@@ -176,6 +186,116 @@ async function fetchFromGraph(env) {
   }
   if (!data || !Array.isArray(data.data)) throw new Error('graph_invalid_payload');
   return normalizePayload(data.data);
+}
+
+/* ===================== Page Plugin العام (بدون توكن) ===================== */
+function buildPluginUrl(pageId) {
+  const pageHref = 'https://www.facebook.com/profile.php?id=' + pageId;
+  return PLUGIN_ENDPOINT +
+    '?href=' + encodeURIComponent(pageHref) +
+    '&tabs=timeline&width=500&height=700' +
+    '&small_header=false&adapt_container_width=true' +
+    '&hide_cover=false&show_facepile=false&locale=ar_AR';
+}
+
+// استخراج مصفوفة timelinePosts من HTML الاستجابة بمطابقة الأقواس (بدون regex غير آمن)
+function extractTimelinePosts(html) {
+  if (typeof html !== 'string') return null;
+  const marker = '"timelinePosts":';
+  const at = html.indexOf(marker);
+  if (at === -1) return null;
+  let i = at + marker.length;
+  while (i < html.length && /\s/.test(html.charAt(i))) i++;
+  if (html.charAt(i) !== '[') return null;
+
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  let end = -1;
+  for (let j = i; j < html.length; j++) {
+    const ch = html.charAt(j);
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === '\\') escaped = true;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') {
+      inString = true;
+    } else if (ch === '[') {
+      depth++;
+    } else if (ch === ']') {
+      depth--;
+      if (depth === 0) { end = j; break; }
+    }
+  }
+  if (end === -1) return null;
+  try {
+    const parsed = JSON.parse(html.slice(i, end + 1));
+    return Array.isArray(parsed) ? parsed : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function normalizePluginPost(post, idx, usedIds) {
+  if (!post || typeof post !== 'object') return null;
+  const ts = Number(post.createdTime);
+  if (!isFinite(ts) || ts <= 0) return null;
+  const ms = ts * 1000;
+  // نطاق زمني منطقي: بعد 2004 وقبل يوم من الآن
+  if (ms < 1072915200000 || ms > Date.now() + 86400000) return null;
+  let message = typeof post.message === 'string' ? post.message.trim() : '';
+  if (!message && typeof post.linkTitle === 'string') message = post.linkTitle.trim();
+  const attached = post.attachedStory && typeof post.attachedStory === 'object'
+    ? post.attachedStory : null;
+  // معرّف ثابت حسب وقت النشر حتى لا تتغير المعرّفات (وشارات «جديد») عند إضافة منشور أحدث
+  let id = 'plugin-' + ts;
+  if (usedIds) {
+    if (usedIds[id]) id += '-' + idx;
+    usedIds[id] = true;
+  }
+  return {
+    id: id,
+    message: message,
+    created_time: new Date(ms).toISOString(),
+    permalink_url: PAGE_URL,
+    image_url: validHttpUrl(post.photoURL) ||
+      (attached ? validHttpUrl(attached.photoURL) : null)
+  };
+}
+
+async function fetchFromPlugin(env) {
+  const pageId = resolvePageId(env);
+  const pluginUrl = buildPluginUrl(pageId);
+  let res;
+  try {
+    res = await fetch(pluginUrl, {
+      method: 'GET',
+      headers: {
+        'User-Agent': PLUGIN_UA,
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'ar,en;q=0.8'
+      },
+      cf: { cacheTtl: 0, cacheEverything: false }
+    });
+  } catch (e) {
+    throw new Error('plugin_network_error');
+  }
+  if (!res || !res.ok) throw new Error('plugin_http_' + (res ? res.status : 'unknown'));
+
+  let html;
+  try {
+    html = await res.text();
+  } catch (e) {
+    throw new Error('plugin_read_error');
+  }
+  const posts = extractTimelinePosts(html);
+  if (!posts) throw new Error('plugin_invalid_payload');
+  const usedIds = {};
+  const items = posts
+    .slice(0, GRAPH_LIMIT)
+    .map(function (post, idx) { return normalizePluginPost(post, idx, usedIds); })
+    .filter(Boolean);
+  return { updated_at: new Date().toISOString(), items: items };
 }
 
 /* ===================== الاستجابة ===================== */
@@ -244,11 +364,20 @@ export default {
     }
 
     let fresh = null;
-    try {
-      fresh = await fetchFromGraph(env);
-    } catch (err) {
-      // رسائل الأخطاء الداخلية آمنة ولا تتضمن التوكن أو الرابط
-      console.warn('[facebook-feed] ' + String(err && err.message ? err.message : 'graph_error'));
+    if (env && env.FB_PAGE_TOKEN) {
+      try {
+        fresh = await fetchFromGraph(env);
+      } catch (err) {
+        // رسائل الأخطاء الداخلية آمنة ولا تتضمن التوكن أو الرابط
+        console.warn('[facebook-feed] ' + String(err && err.message ? err.message : 'graph_error'));
+      }
+    }
+    if (!fresh) {
+      try {
+        fresh = await fetchFromPlugin(env);
+      } catch (err) {
+        console.warn('[facebook-feed] ' + String(err && err.message ? err.message : 'plugin_error'));
+      }
     }
 
     if (fresh) {
@@ -260,7 +389,7 @@ export default {
       });
     }
 
-    // فشل Graph API: آخر نسخة مخزّنة (حتى لو تجاوزت 15 دقيقة)، وإلا 200 مع قائمة فارغة
+    // فشل المصدران (Graph إن وُجد، ثم Page Plugin): آخر نسخة مخزّنة (حتى لو تجاوزت 15 دقيقة)، وإلا 200 مع قائمة فارغة
     if (cached && cached.payload && Array.isArray(cached.payload.items)) {
       return jsonResponse(cached.payload, 200, {
         origin: origin,

@@ -55,9 +55,9 @@
 ├── data/before-after.json# حالات قبل/بعد (فارغ حتى إضافة صور معتمدة)
 ├── data/gallery.json     # عناصر معرض الصور (8 عناصر توضيحية حالياً)
 ├── data/facebook.json    # الجسر اليدوي لتحديثات فيسبوك (حتى تفعيل العامل) — فارغ حالياً
-├── worker/facebook-feed-worker.js # عامل Cloudflare لقراءة منشورات الصفحة (قراءة فقط، التوكن في Secrets)
+├── worker/facebook-feed-worker.js # عامل Cloudflare لقراءة منشورات الصفحة (قراءة فقط، يعمل تلقائياً بدون توكن مع دعم اختياري لتوكن في Secrets)
 ├── worker/wrangler.toml  # إعداد العامل (داخل worker/ فقط — لا يوجد wrangler.toml في الجذر)
-├── worker/README.md      # دليل إنشاء توكن الصفحة وإضافة السر ونشر العامل والتحقق
+├── worker/README.md      # دليل نشر العامل (بدون توكن) والتوكن الاختياري والتحقق
 ├── _headers              # رؤوس الأمان HTTP + CSP + كاش الأصول وsw.js (Cloudflare)
 ├── .github/CODEOWNERS    # مالك المستودع لكل الملفات (@tagsaad010122-ctrl)
 ├── .github/SECURITY.md   # سياسة الإبلاغ الأمني ونطاق الحماية
@@ -118,9 +118,9 @@
 - **الحالات:** هيكل تحميل (Skeleton) أثناء الجلب، حالة فارغة «لا توجد تحديثات حالياً» مع زر «متابعة الصفحة على فيسبوك»، وعند انقطاع الاتصال تُعرض آخر نسخة محفوظة مع شارة «دون اتصال — يتم عرض آخر نسخة محفوظة» وسطر «آخر تحديث منذ …».
 - **شارة «جديد»:** تُحفظ معرّفات آخر ظهور في `clinic_fb_last_seen`؛ عند أول زيارة يُسجَّل خط أساس بلا شارات، وبعدها تحصل المنشورات الجديدة على شارة «جديد» (حمراء في السمتين الأزرق والوردي، ذهبية في السمة الزمردية). تظهر شارة عدّادية على عنصر «التحديثات» في شريط التنقل في الصفحات الأخرى حتى يفتح المستخدم الرئيسية أو صفحة التحديثات.
 - **المصادر بالترتيب:** `/api/facebook-feed` على نفس الأصل ← عامل التحديثات `https://facebook-feed-worker.taghreed-dental-clinic.workers.dev/api/facebook-feed` ← الجسر اليدوي `data/facebook.json` ← النسخة المحلية `clinic_fb_cache` ← الحالة الفارغة. يمكن تجاوز رابط العامل عبر `window.CLINIC_FEED_CONFIG = { workerUrl: '…' }` قبل `js/updates.js`.
-- **العامل (`worker/facebook-feed-worker.js`):** وسيط **قراءة فقط** يستدعي `GET https://graph.facebook.com/v19.0/61590198012967/posts?fields=id,message,created_time,permalink_url,full_picture&limit=6` بالتوكن `FB_PAGE_TOKEN` من **Cloudflare Secrets فقط** (غير موجود في المستودع)، ويخزّن النتيجة 15 دقيقة (Cache API + ذاكرة + KV اختياري `FEED_CACHE`)، ويعيد `{ updated_at, items: [{ id, message, created_time, permalink_url, image_url }] }`، وعند فشل Graph API يعيد آخر نسخة مخزّنة أو `200 { items: [] }`. CORS مسموح فقط لنطاق التطبيق (وللتنمية المحلية)، والطريقة المسموحة `GET`/`OPTIONS` فقط، والمسار `/api/facebook-feed` فقط.
-- **الوضع الحالي:** لم يُنشر العامل بعد (لا يتوفر توكن صفحة ولا تسجيل دخول Cloudflare)، لذلك يعمل القسم حالياً عبر الجسر اليدوي `data/facebook.json` وهو حالياً `items: []` (تظهر الحالة الفارغة مع زر متابعة الصفحة). ما إن يُنشر العامل ويُضاف السر حتى يتحول التطبيق إليه تلقائياً دون أي تعديل في الواجهة.
-- **خطوات النشر الكاملة (توكن الصفحة، `wrangler secret put FB_PAGE_TOKEN`، `wrangler deploy`، التحقق والاستكشاف):** انظر [`worker/README.md`](worker/README.md). **ضوابط الأمان:** انظر [`SECURITY_CONTROL.md`](SECURITY_CONTROL.md).
+- **العامل (`worker/facebook-feed-worker.js`):** وسيط **قراءة فقط** بلا أي مفاتيح إلزامية: إن وُجد `FB_PAGE_TOKEN` في **Cloudflare Secrets** (اختياري، غير موجود في المستودع) يستدعي `GET https://graph.facebook.com/v19.0/61590198012967/posts?fields=id,message,created_time,permalink_url,full_picture&limit=6`؛ وإلا (أو عند فشل Graph) يجلب تلقائياً صفحة Page Plugin العامة على فيسبوك (`https://www.facebook.com/plugins/page.php?...&tabs=timeline`) ويستخرج آخر 5 منشورات عامة من JSON المضمَّن (`timelinePosts`) دون تسجيل دخول أو توكن. يخزّن النتيجة 15 دقيقة (Cache API + ذاكرة + KV اختياري `FEED_CACHE`)، ويعيد `{ updated_at, items: [{ id, message, created_time, permalink_url, image_url }] }`، وعند فشل المصدرين يعيد آخر نسخة مخزّنة أو `200 { items: [] }`. CORS مسموح فقط لنطاق التطبيق (وللتنمية المحلية)، والطريقة المسموحة `GET`/`OPTIONS` فقط، والمسار `/api/facebook-feed` فقط.
+- **الوضع الحالي:** لم يُنشر العامل بعد (يلزم `npx wrangler login` ثم `npx wrangler deploy` من `worker/` بحساب Cloudflare — لا يلزم توكن فيسبوك)، لذلك يعمل القسم حالياً عبر الجسر اليدوي `data/facebook.json` وهو حالياً `items: []` (تظهر الحالة الفارغة مع زر متابعة الصفحة). ما إن يُنشر العامل حتى يتحول التطبيق إليه تلقائياً دون أي تعديل في الواجهة.
+- **خطوات النشر الكاملة (`wrangler login`، `wrangler deploy`، التوكن الاختياري `wrangler secret put FB_PAGE_TOKEN`، التحقق والاستكشاف):** انظر [`worker/README.md`](worker/README.md). **ضوابط الأمان:** انظر [`SECURITY_CONTROL.md`](SECURITY_CONTROL.md).
 - **الجسر اليدوي `data/facebook.json`:** `{ "manual": true, "updated_at": "ISO", "items": [{ "id", "message", "created_time", "permalink_url", "image_url"? }] }` — حتى 6 عناصر؛ حدّثه وارفعه إلى `main` عند تعذّر العامل مؤقتاً. لا تضع أي توكن أو بيانات مرضى فيه.
 - **السمات واللغة:** كل الألوان من متغيرات السمات الثلاث (`css/updates.css`)، والنصوص كلها من مفاتيح `updates.*` في `data/i18n/ar.json` و`en.json` وتتحدث فوراً عند تبديل اللغة عبر `languageChanged`.
 
@@ -178,14 +178,15 @@ wrangler pages deploy . --project-name=taghrid-dental
 ```
 
 ### نشر عامل تحديثات فيسبوك (منفصل عن نشر التطبيق)
-> يتم من حاسوب العيادة فقط، وداخل مجلد `worker/` (لا يوجد `wrangler.toml` في جذر المستودع):
+> يتم من حاسوب العيادة فقط، وداخل مجلد `worker/` (لا يوجد `wrangler.toml` في جذر المستودع). **لا يلزم توكن فيسبوك:** يكفي تسجيل الدخول إلى Cloudflare والنشر ليعمل الجلب التلقائي للمنشورات العامة:
 ```powershell
 cd worker
 npx wrangler login
-npx wrangler secret put FB_PAGE_TOKEN   # الصق توكن صفحة فيسبوك عند الطلب
 npx wrangler deploy
+# اختياري فقط لتفعيل Graph API كمصدر أساسي:
+# npx wrangler secret put FB_PAGE_TOKEN
 ```
-الدليل الكامل (إنشاء التوكن والصلاحيات، KV الاختياري، التحقق، استكشاف الأخطاء، الجسر اليدوي) في [`worker/README.md`](worker/README.md).
+الدليل الكامل (النشر بدون توكن، التوكن الاختياري والصلاحيات، KV الاختياري، التحقق، استكشاف الأخطاء، الجسر اليدوي) في [`worker/README.md`](worker/README.md).
 
 ## التثبيت والخصوصية
 - **الهاتف / الحاسوب:** افتح الرابط في Chrome أو Safari ← «إضافة إلى الشاشة الرئيسية» / «Install App»؛ يبدأ التطبيق بالشاشة الافتتاحية ثم الرئيسية.
@@ -202,7 +203,7 @@ npx wrangler deploy
 Oral Medicine, Oral Surgery & Orthodontics Specialist · Next to Al-Sabaa Mosque - Deibi Village - Rashid · `01018450815` · Saturday–Thursday 2 PM–8 PM (Friday closed).
 
 - **19 sections:** Home, Dental Emergency, Educational Library (58 topics / 682 slides / 57 PDFs), Booking via WhatsApp, My Care Card, Visit Checklist, FAQ, Before & After, Daily Tips, Services, Feedback, About the Doctor, What's New, Privacy Policy, Rate the App, Share, Care Reminders, optional privacy-friendly analytics, and **Clinic Updates (Facebook)**.
-- **Clinic Updates (`#clinic_updates` / `updates.html`):** latest 6 Facebook Page posts rendered as a prominent home card plus a standalone page and a bottom-nav item with an unread counter badge. Each card shows an optional thumbnail, a 120-character excerpt, AR/EN relative dates, a “Read more on Facebook” link (`rel="noopener noreferrer"`), and a Web Share/clipboard share button. Unseen posts get a “New / جديد” badge using the `clinic_fb_last_seen` baseline; offline views show the last cached copy with a “last updated … ago” label. Data comes from a read-only Cloudflare Worker (`worker/facebook-feed-worker.js`, `/api/facebook-feed`, 15-minute cache, `FB_PAGE_TOKEN` stored only as a Cloudflare Secret, CORS restricted to the app origin) and automatically falls back to the static manual bridge `data/facebook.json`. The Worker is not deployed yet (no Page token available), so the manual bridge is currently active; see [`worker/README.md`](worker/README.md) and [`SECURITY_CONTROL.md`](SECURITY_CONTROL.md).
+- **Clinic Updates (`#clinic_updates` / `updates.html`):** latest 6 Facebook Page posts rendered as a prominent home card plus a standalone page and a bottom-nav item with an unread counter badge. Each card shows an optional thumbnail, a 120-character excerpt, AR/EN relative dates, a “Read more on Facebook” link (`rel="noopener noreferrer"`), and a Web Share/clipboard share button. Unseen posts get a “New / جديد” badge using the `clinic_fb_last_seen` baseline; offline views show the last cached copy with a “last updated … ago” label. Data comes from a read-only Cloudflare Worker (`worker/facebook-feed-worker.js`, `/api/facebook-feed`, 15-minute cache, CORS restricted to the app origin) that works with no keys at all: it fetches the public Facebook Page Plugin timeline (latest 5 public posts) server-side and automatically switches to the Graph API (`limit=6`) when the optional `FB_PAGE_TOKEN` Cloudflare Secret is set; it then falls back to the static manual bridge `data/facebook.json`. The Worker is not deployed yet (only a Cloudflare login is required: `npx wrangler login` then `npx wrangler deploy` in `worker/`), so the manual bridge is currently active; see [`worker/README.md`](worker/README.md) and [`SECURITY_CONTROL.md`](SECURITY_CONTROL.md).
 - **Bilingual AR/EN:** instant switch via `clinic_lang` with no page reload, RTL/LTR layout, preloaded dictionaries, localized UI and content, Arabic originals retained with an `AR` fallback badge when a translation is missing. Phone numbers, URLs and figures stay untranslated.
 - **Three exact themes:** `blue` (default), `rose_sand_olive`, `emerald_ivory_gold`, stored in `clinic_theme`; legacy aliases migrate automatically.
 - **Home photo gallery (`#gallery`):** responsive 2/3/4-column grid, category filters (`all`, `clinic`, `before_after`, `team`, `equipment`), empty state, and an accessible RTL/LTR lightbox (keyboard, swipe, focus trap, `var(--accent)` close button). Thumbnails are precached; full images load only when the lightbox opens. Images are eight illustrative images (dental examination and treatment, orthodontics, children's dental care, treatment plan, dental chair and unit, tooth anatomy, tooth layers and pulp, portable dental X-ray device) and are still clearly marked as illustrative placeholders in `data/gallery.json` — see the Arabic section above for replacement steps.

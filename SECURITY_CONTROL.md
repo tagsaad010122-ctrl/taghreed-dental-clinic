@@ -58,8 +58,8 @@
 
 ## 4) فحوص كود التطبيق
 
-- **لا Tokens / مفاتيح / أسرار في المستودع:** فحص شامل لجميع ملفات HTML/JS/CSS/JSON/MD/TOML — لا توجد مفاتيح فيسبوك (`EAA…`)، ولا مفاتيح Google، ولا رموز GitHub، ولا مفاتيح خاصة. المقطع الوحيد `YOUR_TOKEN` موجود داخل تعليق HTML اختياري لتحليلات Cloudflare ولا يُنفَّذ. التوكن الحقيقي الوحيد في المشروع هو `FB_PAGE_TOKEN` ويُقرأ من `env.FB_PAGE_TOKEN` في Cloudflare Secrets فقط.
-- **السجلات:** لا يوجد `console.log` في كود التطبيق. يوجد `console.error(err)` واحد في شاشة الخطأ العامة (`js/app.js`) و`console.warn` في العامل برسالة عامة (`graph_error` وغيرها دون التوكن). سكربت البناء `assets/branding/generate-assets.js` غير محمّل في الموقع.
+- **لا Tokens / مفاتيح / أسرار في المستودع:** فحص شامل لجميع ملفات HTML/JS/CSS/JSON/MD/TOML — لا توجد مفاتيح فيسبوك (`EAA…`)، ولا مفاتيح Google، ولا رموز GitHub، ولا مفاتيح خاصة. المقطع الوحيد `YOUR_TOKEN` موجود داخل تعليق HTML اختياري لتحليلات Cloudflare ولا يُنفَّذ. عامل التحديثات لا يحتاج أي مفتاح: يجلب المنشورات العامة عبر Page Plugin العام، والتوكن الاختياري الوحيد في المشروع هو `FB_PAGE_TOKEN` ويُقرأ من `env.FB_PAGE_TOKEN` في Cloudflare Secrets فقط إن أُضيف.
+- **السجلات:** لا يوجد `console.log` في كود التطبيق. يوجد `console.error(err)` واحد في شاشة الخطأ العامة (`js/app.js`) و`console.warn` في العامل برسالة عامة (`graph_*` و`plugin_*` دون التوكن). سكربت البناء `assets/branding/generate-assets.js` غير محمّل في الموقع.
 - **الروابط الخارجية:** كل روابط `target="_blank"` في HTML وسكربتات التوليد (`js/app.js` و`js/updates.js` و`js/feedback.js`) تحمل `rel="noopener noreferrer"`، و`window.open` يستخدم `'noopener,noreferrer'`.
 - **النماذج:** لا تحتوي أي `<form>` على `action` خارجي ولا ترسل بيانات عبر `fetch`/XHR.
   - نموذج الحجز (`bookingForm`): يفتح واتساب برسالة جاهزة فقط (`window.open` إلى `wa.me`).
@@ -113,7 +113,7 @@ ssh-add "$env:USERPROFILE\.ssh\id_ed25519"
 1. My Profile → API Tokens → revoke كل الرموز القديمة/غير المستخدمة.
 2. أنشئ Token جديد بصلاحية **Edit** (Editor) مقصوراً على مشروع `taghreed-dental-clinic-app` فقط (أو نطاق العامل المطلوب)، ولا تستخدم Global API Key.
 3. My Profile → Authentication → فعّل 2FA.
-4. عند نشر العامل: `cd worker` ثم `npx wrangler login` (عبر المتصفح) ثم `npx wrangler secret put FB_PAGE_TOKEN` ثم `npx wrangler deploy` — راجع `worker/README.md`.
+4. عند نشر العامل: `cd worker` ثم `npx wrangler login` (عبر المتصفح) ثم `npx wrangler deploy` — لا يلزم توكن فيسبوك؛ وإن أردت Graph API لاحقاً: `npx wrangler secret put FB_PAGE_TOKEN`. راجع `worker/README.md`.
 5. بعد أول نشر للموقع: افتح DevTools → Network وتأكد من ظهور رؤوس `Content-Security-Policy` و`X-Frame-Options` و`X-Content-Type-Options` و`Referrer-Policy` و`Permissions-Policy` و`Strict-Transport-Security` و`Cache-Control` لـ `/sw.js` و`/assets/*`.
 
 ### Windows (NTFS)
@@ -130,22 +130,23 @@ icacls "$p"
 
 ## 7) سرية توكن صفحة فيسبوك (FB_PAGE_TOKEN)
 
-- التوكن يُقرأ **فقط** من `env.FB_PAGE_TOKEN` (Cloudflare Secrets). لا يوجد أي توكن مكتوب في المستودع (كود العامل، `wrangler.toml`، الواجهة، الاختبارات، الوثائق).
+- التوكن (اختياري) يُقرأ **فقط** من `env.FB_PAGE_TOKEN` (Cloudflare Secrets). لا يوجد أي توكن مكتوب في المستودع (كود العامل، `wrangler.toml`، الواجهة، الاختبارات، الوثائق).
 - `worker/wrangler.toml` يحتوي فقط على `FB_PAGE_ID = "61590198012967"` وهو معرّف عام للصفحة وليس سراً.
-- التوكن لا يُعاد في أي استجابة ولا يُسجَّل في `console.warn/log`؛ رسائل فشل Graph API عامة (`missing_token`, `graph_http_<code>`, `graph_network_error`, `graph_invalid_json`, `graph_invalid_payload`) لا تتضمن التوكن ولا رابط Graph الكامل.
-- التوكن لا يُرسل إلى المتصفح إطلاقاً؛ المتصفح يتصل بالعامل فقط، والعامل هو من يضيف `access_token` في نداء الخادم إلى `graph.facebook.com`.
+- التوكن لا يُعاد في أي استجابة ولا يُسجَّل في `console.warn/log`؛ رسائل فشل Graph/Page Plugin عامة (`graph_http_<code>`, `graph_network_error`, `graph_invalid_json`, `graph_invalid_payload`, `plugin_http_<code>`, `plugin_network_error`, `plugin_invalid_payload`) لا تتضمن التوكن ولا رابط Graph الكامل.
+- التوكن لا يُرسل إلى المتصفح إطلاقاً؛ المتصفح يتصل بالعامل فقط، والعامل هو من يضيف `access_token` في نداء الخادم إلى `graph.facebook.com` عند وجوده.
 - `.gitignore` يستثني `.env` و`.dev.vars` و`worker/.dev.vars` و`worker/.wrangler/` و`*.pem` و`*.key`؛ لا تُنشئ ملفات أسرار داخل المستودع.
-- عند الحاجة لتدوير التوكن: `npx wrangler secret put FB_PAGE_TOKEN` فقط (انظر `worker/README.md`).
-- **لا يوجد توكن حالياً** (غير متوفر لدى العيادة بعد)؛ لذلك العامل غير منشور والتطبيق يعمل عبر الجسر اليدوي العام `data/facebook.json`.
+- عند الحاجة لتدوير التوكن: `npx wrangler secret put FB_PAGE_TOKEN`، ولإزالته: `npx wrangler secret delete FB_PAGE_TOKEN` (انظر `worker/README.md`).
+- **لا يوجد توكن حالياً** وغير مطلوب: العامل مصمَّم ليعمل تلقائياً عبر Page Plugin العام دون أي مفاتيح؛ لذلك العامل غير منشور بعد (يلزم تسجيل دخول Cloudflare ونشره فقط) والتطبيق يعمل حالياً عبر الجسر اليدوي العام `data/facebook.json`.
 
 ## 8) العامل (Cloudflare Worker) — قراءة فقط ومحدودية الوصول
 
 - **الطريقة:** `GET` و`OPTIONS` (preflight) فقط؛ أي طريقة أخرى تعيد `405 method_not_allowed`.
 - **المسار:** `/api/facebook-feed` فقط (مع `/` النهائي)؛ أي مسار آخر يعيد `404 not_found`.
-- **قراءة فقط من Graph API:** `GET /v19.0/{FB_PAGE_ID}/posts` بالحقول `id,message,created_time,permalink_url,full_picture` و`limit=6` فقط. الصلاحيات الموصى بها: `pages_read_engagement` و`pages_read_user_content` (و`pages_show_list` لإنشاء التوكن فقط).
+- **قراءة فقط من Graph API (اختياري عند وجود التوكن):** `GET /v19.0/{FB_PAGE_ID}/posts` بالحقول `id,message,created_time,permalink_url,full_picture` و`limit=6` فقط. الصلاحيات الموصى بها: `pages_read_engagement` و`pages_read_user_content` (و`pages_show_list` لإنشاء التوكن فقط).
+- **المصدر الاحتياطي بدون توكن (Page Plugin العام):** `GET https://www.facebook.com/plugins/page.php?href=https://www.facebook.com/profile.php?id=61590198012967&tabs=timeline&...` من جهة الخادم فقط، ثم استخراج مصفوفة `timelinePosts` بمطابقة أقواس آمنة و`JSON.parse` دون `eval`، وتطبيع كل منشور بنفس المخطط (حد أقصى 5 منشورات، `permalink_url` = رابط الصفحة، و`image_url` فقط إن كان `http`/`https`).
 - **CORS صارم:** `Access-Control-Allow-Origin` يُضاف فقط إذا كان `Origin` ضمن قائمة سماح صريحة (نطاق التطبيق الرسمي + `http://localhost` / `http://127.0.0.1` للتطوير المحلي)، مع `Vary: Origin`.
-- **تنقية المدخلات:** كل منشور يُطبَّع (`normalizePost`) والحقول النصية تُحوَّل إلى نصوص، والروابط تُفحص عبر `new URL` وتُقبل فقط إذا كان المخطط `http:` أو `https:`. الحد الأقصى 6 عناصر.
-- **العمل عند الفشل:** فشل Graph API لا يُسرّب تفاصيل؛ يعيد العامل آخر نسخة مخزّنة (`STALE`) أو `200 { items: [] }` (`EMPTY`) بدلاً من 5xx.
+- **تنقية المدخلات:** كل منشور يُطبَّع (`normalizePost` / `normalizePluginPost`) والحقول النصية تُحوَّل إلى نصوص، والروابط تُفحص عبر `new URL` وتُقبل فقط إذا كان المخطط `http:` أو `https:`، والأوقات غير المنطقية تُستبعد. الحد الأقصى 6 عناصر مع Graph و5 مع Page Plugin.
+- **العمل عند الفشل:** فشل المصدرين (Graph إن وُجد، ثم Page Plugin) لا يُسرّب تفاصيل؛ يعيد العامل آخر نسخة مخزّنة (`STALE`) أو `200 { items: [] }` (`EMPTY`) بدلاً من 5xx.
 - **لا قاعدة بيانات ولا حساب مستخدم:** العامل لا يستقبل أي بيانات من المستخدم ولا يخزّنها؛ يخزّن فقط آخر استجابة عامة لمدة 15 دقيقة.
 
 ## 9) الواجهة (js/updates.js / css/updates.css)
@@ -164,7 +165,7 @@ icacls "$p"
 - [ ] كل `target="_blank"` يتبعه `rel="noopener noreferrer"`، وكل `window.open` يستخدم `'noopener,noreferrer'`.
 - [ ] `_headers` يحتوي CSP مع نطاق العامل و`*.fbcdn.net` و`*.fbsbx.com` و`*.facebook.com`، وبدون `share=()`.
 - [ ] `sw.js` و`js/app.js` يحملان نفس إصدار الكاش (`taghrid-dental-v12`)، و`APP_SHELL` يحتوي 70 عنصراً منها `js/theme-init.js`.
-- [ ] اختبار العامل (Mock): `MISS`/`HIT`/`STALE`/`EMPTY`، رفض CORS لأصل غير مسموح، `405` لـ POST، `404` لمسار خاطئ، وعدم وجود التوكن في الاستجابة أو السجلات.
+- [ ] اختبار العامل (Mock): `MISS`/`HIT`/`STALE`/`EMPTY`، مسار Page Plugin بدون توكن (نجاح/فشل/حقول غير آمنة)، رفض CORS لأصل غير مسموح، `405` لـ POST، `404` لمسار خاطئ، وعدم وجود التوكن في الاستجابة أو السجلات.
 - [ ] اختبار واجهة «تحديثات العيادة»: لا HTML خام من المنشور، روابط `javascript:` تُستبدل، صور المصغّرات تعمل تحت CSP.
 - [ ] اختبار المتصفح تحت رؤوس `_headers`: لا أخطاء Console/CSP، تبديل السمات الثلاث واللغتين، المعرض والعارض، المشاركة، أزرار واتساب/الهاتف/فيسبوك، العمل دون اتصال، منع iframe، والخطوط العربية.
 - [ ] بعد النشر: فحص الترويسات الحقيقية على الموقع الحيّ (`curl -I` أو DevTools → Network).
