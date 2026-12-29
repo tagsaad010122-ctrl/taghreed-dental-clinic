@@ -41,7 +41,7 @@
   };
 
   var APP_VERSION = '2.0.0';
-  var CACHE_NAME = 'taghrid-dental-v12';
+  var CACHE_NAME = 'taghrid-dental-v13';
   var KEYS = {
     theme: 'clinic_theme',
     favorites: 'clinic_favorites',

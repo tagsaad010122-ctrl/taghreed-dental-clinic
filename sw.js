@@ -5,7 +5,7 @@
  * صور منشورات فيسبوك المصغّرة: الذاكرة أولاً بحد أقصى 20 صورة (FIFO)
  * عند تعديل أي ملف ثابت، ارفع CACHE_NAME لتُحدَّث النسخة لدى المستخدمين.
  */
-const CACHE_NAME = 'taghrid-dental-v12';
+const CACHE_NAME = 'taghrid-dental-v13';
 const FEED_CACHE = 'taghrid-feed-v1';
 const FB_IMG_CACHE = 'taghrid-fb-img-v1';
 const FEED_PATH = '/api/facebook-feed';
