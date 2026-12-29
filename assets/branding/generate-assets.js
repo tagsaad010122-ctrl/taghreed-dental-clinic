@@ -1,4 +1,6 @@
-/* توليد أيقونات وشعارات التطبيق من الشعار الرسمي (السن الأبيض ثلاثي الأبعاد مع المدارات)
+/* توليد أصول التطبيق من مصدرين منفصلين:
+   - أيقونات التطبيق والفافيكون: من source-icon.png (السن الأبيض داخل الدائرة الزرقاء الشعاعية مع الأسهم الدائرية الأربعة)
+   - شعارا الهيدر والافتتاح: من source-logo.png (الشعار الرسمي: السن الأبيض ثلاثي الأبعاد مع المدارات الزرقاء/الحمراء)
    التشغيل من جذر المشروع: node assets/branding/generate-assets.js
    المتطلب: sharp (مثلًا npm i sharp في مجلد مؤقت ثم NODE_PATH=... أو تشغيل السكربت من مجلد يحتوي node_modules) */
 const fs = require('fs');
@@ -6,10 +8,17 @@ const path = require('path');
 const sharp = require('sharp');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const SRC = path.join(__dirname, 'source-logo.png');
+const SRC_LOGO = path.join(__dirname, 'source-logo.png');
+const SRC_ICON = path.join(__dirname, 'source-icon.png');
 const OUT = path.join(ROOT, 'assets', 'icons');
 
 let trimmedBuf, TW, TH;
+
+async function loadSource(file) {
+  const t = await sharp(file).trim().png().toBuffer({ resolveWithObject: true });
+  trimmedBuf = t.data; TW = t.info.width; TH = t.info.height;
+  console.log('trimmed source:', path.basename(file), TW + 'x' + TH);
+}
 
 async function fitLogo(maxW, maxH) {
   const scale = Math.min(maxW / TW, maxH / TH);
@@ -56,11 +65,10 @@ function buildIco(entries) {
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const t = await sharp(SRC).trim().png().toBuffer({ resolveWithObject: true });
-  trimmedBuf = t.data; TW = t.info.width; TH = t.info.height;
-  console.log('trimmed source:', TW + 'x' + TH);
-
   const I = OUT + path.sep;
+
+  // ===== أيقونات التطبيق والفافيكون من source-icon.png =====
+  await loadSource(SRC_ICON);
   // أيقونات التطبيق: خلفية بيضاء + هامش آمن ~10%
   await makeSquare(1024, 0.80, I + 'icon-1024.png');
   await makeSquare(512, 0.80, I + 'icon-512.png');
@@ -79,6 +87,9 @@ function buildIco(entries) {
   const ico = buildIco([f16, f32, { size: 48, buf: f48.buf }]);
   fs.writeFileSync(path.join(ROOT, 'favicon.ico'), ico);
   fs.writeFileSync(I + 'favicon.ico', ico);
+
+  // ===== شعارا الهيدر والافتتاح من source-logo.png (الشعار الرسمي) =====
+  await loadSource(SRC_LOGO);
   // شعار الهيدر الشفاف + WebP
   await makeSquare(160, 0.86, I + 'logo-header.png', { transparent: true });
   await makeSquare(160, 0.86, I + 'logo-header.webp', { transparent: true, webp: true, quality: 86 });
